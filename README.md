@@ -1,2 +1,2 @@
-# symptomfinder
-Symptom Finder is a free, accessible online healthcare tool designed to help users better understand symptoms and navigate healthcare resources.
+# Symptom Finder Description
+# Symptom Finder is a free, accessible online healthcare tool designed to help users better understand symptoms and navigate healthcare resources. The platform includes a symptom checker, interactive body map, multilingual support, care location finder, and health education resources such as an A–Z database of symptoms, ailments, and over-the-counter medication information. It also incorporates accessibility features including large text mode, dyslexia-friendly formatting, and light/dark modes to make healthcare information easier to access for a wider range of users.

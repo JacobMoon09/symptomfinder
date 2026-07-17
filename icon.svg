@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Symptom Finder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22496C"/>
+      <stop offset="1" stop-color="#12293F"/>
+    </linearGradient>
+  </defs>
+  <!-- full-bleed background (maskable-safe: logo kept within the centre) -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <!-- magnifying glass = "find"; amber accent -->
+  <g fill="none" stroke="#E7A93C" stroke-linecap="round">
+    <line x1="300" y1="300" x2="372" y2="372" stroke-width="42"/>
+    <circle cx="232" cy="232" r="104" stroke-width="30"/>
+  </g>
+  <!-- medical cross inside the lens = health -->
+  <g fill="#FFFFFF">
+    <rect x="219" y="184" width="26" height="96" rx="9"/>
+    <rect x="184" y="219" width="96" height="26" rx="9"/>
+  </g>
+</svg>

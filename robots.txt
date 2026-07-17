@@ -1,0 +1,8 @@
+# Symptom Finder
+User-agent: *
+Allow: /
+# hidden data files used by the symptom checker (not real pages)
+Disallow: /data-symptoms.html
+Disallow: /data-ailments.html
+
+Sitemap: https://your-domain.example/sitemap.xml

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://your-domain.example/ailments.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://your-domain.example/symptoms.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://your-domain.example/digestive.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://your-domain.example/directory.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://your-domain.example/fever.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://your-domain.example/find-care.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://your-domain.example/generalsymptoms.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://your-domain.example/glossary.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://your-domain.example/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://your-domain.example/mental.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://your-domain.example/otc.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://your-domain.example/pain.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://your-domain.example/privacy.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://your-domain.example/respiratory.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://your-domain.example/skin.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+</urlset>

@@ -1,0 +1,134 @@
+/* ============================================================
+   Find Care Near You — page-specific styles (module)
+   Depends on styles.css tokens. Remove this file + find-care.html
+   to "block" the care-finder feature.
+   ============================================================ */
+.fc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.fc-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;box-shadow:var(--shadow)}
+.fc-h{font-size:calc(15px*var(--fsx));color:var(--accent-dark);text-transform:uppercase;letter-spacing:.5px;margin:0 0 14px}
+.fc-loading{color:var(--muted);font-style:italic;padding:8px 0}
+.fc-sub{font-size:calc(11.5px*var(--fsx));font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:16px 0 8px}
+.fc-sub:first-child{margin-top:0}
+
+/* reused editor bits (age/sex + search + chips) */
+.fc-selrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.fc-selrow .lab{font-size:calc(11px*var(--fsx));font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;width:34px}
+.fc-selrow button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:5px 11px;font-size:calc(12.5px*var(--fsx));cursor:pointer}
+.fc-selrow button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.fc-search{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:calc(14px*var(--fsx));background:#fff}
+.fc-results{margin:6px 0 10px;max-height:210px;overflow-y:auto;border:1px solid var(--line);border-radius:9px;display:none}
+.fc-results.show{display:block}
+.fc-opt{display:block;width:100%;text-align:left;background:#fff;border:none;border-top:1px solid var(--line);padding:9px 11px;cursor:pointer;font-size:calc(13.5px*var(--fsx))}
+.fc-opt:first-child{border-top:none}
+.fc-opt:hover{background:var(--seek-bg)}
+.fc-opt .cat{font-size:calc(11px*var(--fsx));color:var(--muted)}
+.fc-chip{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;margin-bottom:8px}
+.fc-chip .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fc-chip .nm{font-weight:700;color:var(--ink);font-size:calc(13.5px*var(--fsx))}
+.fc-chip .rm{background:transparent;border:none;color:var(--danger);cursor:pointer;font-size:calc(16px*var(--fsx));line-height:1}
+.fc-chip .ds{font-size:calc(12px*var(--fsx));color:var(--muted);margin-top:2px;line-height:1.4}
+.fc-painrow{display:flex;align-items:center;gap:8px;margin-top:8px}
+.fc-painrow .pl{font-size:calc(11px*var(--fsx));font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.fc-pain{-webkit-appearance:none;appearance:none;flex:1;height:7px;border-radius:5px;
+    background:linear-gradient(90deg,var(--sg) 0 30%,var(--sy) 30% 60%,var(--sr) 60% 100%);outline:none}
+.fc-pain::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);cursor:pointer}
+.fc-pain::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);cursor:pointer}
+.fc-painrow .pv{min-width:24px;text-align:center}
+.fc-empty{font-size:calc(13px*var(--fsx));color:var(--muted);font-style:italic;padding:6px 0 10px}
+
+/* care level banner */
+.fc-level{border-radius:11px;padding:13px 15px;margin-bottom:14px;font-size:calc(14.5px*var(--fsx));line-height:1.5;border:1px solid var(--line)}
+.fc-level b{display:block;font-size:calc(16px*var(--fsx));margin-bottom:2px}
+.fc-level.lv-r{background:var(--danger-bg);border-color:#e7c4bd;color:#5c1f18}
+.fc-level.lv-r b{color:var(--danger)}
+.fc-level.lv-y{background:var(--sy-bg);border-color:#ecd9a6;color:#6b4a12}
+.fc-level.lv-g{background:var(--care-bg);border-color:#bfddd0;color:#183f33}
+.fc-level.lv-g b{color:var(--care)}
+
+/* location box */
+.fc-loc{background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:14px}
+.fc-locbtn{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border:none;border-radius:9px;
+    padding:9px 14px;font-size:calc(13.5px*var(--fsx));font-weight:700;cursor:pointer}
+.fc-locbtn:hover{background:#12293d}
+.fc-or{font-size:calc(12px*var(--fsx));color:var(--muted);margin:9px 0 6px;text-transform:uppercase;letter-spacing:.4px}
+.fc-locinput{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:calc(14px*var(--fsx));background:#fff}
+.fc-locstatus{font-size:calc(12.5px*var(--fsx));margin-top:8px;color:var(--care);font-weight:600}
+.fc-locstatus.err{color:var(--danger)}
+
+/* care option cards + maps buttons */
+.fc-opt-card{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.fc-opt-card.top{border-color:var(--accent);box-shadow:0 2px 10px rgba(201,130,10,.14)}
+.fc-oc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
+.fc-oc-head .tt{font-weight:800;color:var(--ink);font-size:calc(15px*var(--fsx))}
+.fc-oc-why{font-size:calc(12.5px*var(--fsx));color:var(--muted);margin:2px 0 10px;line-height:1.45}
+.fc-map{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--care);color:#fff;
+    font-weight:800;font-size:calc(14px*var(--fsx));padding:11px 14px;border-radius:9px;box-shadow:0 2px 8px rgba(27,94,74,.24)}
+.fc-map:hover{background:#154b3b;color:#fff;text-decoration:none}
+.fc-map.er{background:var(--danger)}.fc-map.er:hover{background:#8f2c22}
+.fc-note{font-size:calc(12px*var(--fsx));color:var(--muted);margin-top:10px;line-height:1.5}
+/* Places API (New) results: named facilities with address + directions */
+.fc-places{margin-top:10px}
+.fc-place{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:8px;background:var(--bg-soft)}
+.fc-place .pn{font-weight:700;color:var(--ink);font-size:calc(13.5px*var(--fsx))}
+.fc-place .pd{font-size:calc(11px*var(--fsx));font-weight:700;color:var(--accent-dark);background:var(--seek-bg);border-radius:5px;padding:1px 7px;margin-left:4px}
+.fc-place .pa{font-size:calc(12px*var(--fsx));color:var(--muted);margin:3px 0 7px;line-height:1.4}
+.fc-dir{display:inline-block;font-size:calc(12.5px*var(--fsx));font-weight:700;color:#fff;background:var(--care);border-radius:7px;padding:6px 12px}
+.fc-dir:hover{background:#154b3b;color:#fff;text-decoration:none}
+.fc-maplink{display:inline-block;margin-top:8px;font-size:calc(12.5px*var(--fsx));font-weight:600}
+
+@media (max-width:720px){.fc-grid{grid-template-columns:1fr}}
+
+/* Dark mode: Find Care contains independently styled controls, so keep its local
+   surfaces and severity cards in the same high-contrast clinical palette. */
+html[data-theme="dark"] .fc-panel,html[data-theme="dark"] .fc-loc,html[data-theme="dark"] .fc-place{
+    background:var(--surface-strong);border-color:#365069;color:var(--ink)
+}
+html[data-theme="dark"] .fc-selrow button,html[data-theme="dark"] .fc-search,
+html[data-theme="dark"] .fc-opt,html[data-theme="dark"] .fc-chip,html[data-theme="dark"] .fc-locinput,
+html[data-theme="dark"] .fc-opt-card{background:var(--surface-strong);color:var(--ink);border-color:#365069}
+html[data-theme="dark"] .fc-opt:hover{background:var(--seek-bg)}
+html[data-theme="dark"] .fc-level.lv-r{color:#F2D3CD;border-color:#6A2C24}
+html[data-theme="dark"] .fc-level.lv-y{color:#EBC98C;border-color:#63521A}
+html[data-theme="dark"] .fc-level.lv-g{color:#CFEEE1;border-color:#2E5A49}
+html[data-theme="dark"] .fc-locbtn{background:var(--surface-deep);color:#F7FBFF}
+html[data-theme="dark"] .fc-locbtn:hover{background:#2B5278}
+html[data-theme="dark"] .fc-map,html[data-theme="dark"] .fc-dir{color:var(--on-care)}
+html[data-theme="dark"] .fc-map.er{color:var(--on-danger)}
+html[data-theme="dark"] .fc-map:hover,html[data-theme="dark"] .fc-dir:hover{color:var(--on-care)}
+html[data-theme="dark"] .fc-map.er:hover{color:var(--on-danger)}
+
+/* ---------- location status: always show the address actually in use ---------- */
+.fc-locstatus .lbl{font-weight:600;color:var(--muted)}
+.fc-locstatus b{color:var(--ink);font-weight:700}
+.fc-locnote{font-size:calc(11.5px*var(--fsx));font-weight:600;color:var(--accent-dark);margin-top:3px}
+.fc-locerr{font-size:calc(12.5px*var(--fsx));margin-top:8px;color:var(--danger);font-weight:600}
+
+/* ---------- "add more symptoms" nudge ---------- */
+.fc-more{background:var(--seek-bg);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:9px;padding:9px 12px;margin:0 0 14px;font-size:calc(12.5px*var(--fsx));
+    line-height:1.5;color:var(--ink)}
+
+/* ---------- OTC block (green / self-care level only) ---------- */
+.fc-otc{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
+.fc-otc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.fc-otc-chip{display:inline-block;background:var(--care-bg);border:1px solid #BFDDD0;color:#183f33;
+    border-radius:16px;padding:4px 11px;font-size:calc(12.5px*var(--fsx));font-weight:700;text-decoration:none}
+.fc-otc-chip:hover{background:var(--care);color:#fff;text-decoration:none}
+.fc-otc-link{display:inline-block;margin-top:2px;font-size:calc(12.5px*var(--fsx));font-weight:700;color:var(--accent-dark)}
+.fc-otc-disc{margin-top:7px;font-size:calc(11px*var(--fsx));color:var(--muted);line-height:1.5}
+.fc-map.ph{background:var(--care)}
+.fc-map.ph:hover{background:#1f6b52}
+
+html[data-theme="dark"] .fc-more{background:var(--surface-strong);border-color:#365069;border-left-color:var(--accent)}
+html[data-theme="dark"] .fc-otc-chip{background:var(--surface-strong);border-color:#2E5A49;color:#CFEEE1}
+html[data-theme="dark"] .fc-otc-chip:hover{background:var(--care);color:var(--on-care)}
+html[data-theme="dark"] .fc-map.ph{color:var(--on-care)}
+
+/* ---------- severe-pain notice (any symptom rated >=8/10) ---------- */
+.fc-sevpain{background:var(--danger-bg);border:1px solid #E7C4BD;border-left:5px solid var(--danger);
+    border-radius:11px;padding:12px 15px;margin:0 0 14px;color:#5c1f18;
+    font-size:calc(13.5px*var(--fsx));line-height:1.5}
+.fc-sevpain b{display:block;color:var(--danger);font-size:calc(15px*var(--fsx));margin-bottom:3px}
+.fc-sevpain .which{margin-top:6px;font-weight:700;font-size:calc(12px*var(--fsx))}
+html[data-theme="dark"] .fc-sevpain{background:#2A1A18;border-color:#6A2C24;color:#F2D3CD}

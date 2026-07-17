@@ -1,0 +1,16 @@
+# Security headers for static hosting (Netlify, Cloudflare Pages, etc.).
+# If your host uses a different mechanism, port these values there:
+#   - Vercel: vercel.json "headers"
+#   - Apache: .htaccess Header set
+#   - Nginx:  add_header
+# CSP note: the site uses a few small INLINE <script>/<style> blocks (the pre-paint
+# theme script, the service-worker registration, JSON-LD, and inline style attrs),
+# so 'unsafe-inline' is required for script-src/style-src. There are no third-party
+# scripts. connect-src is limited to the exact APIs Find Care calls.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://nominatim.openstreetmap.org https://overpass-api.de https://places.googleapis.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=()

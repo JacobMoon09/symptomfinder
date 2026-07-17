@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Find Care Near You &ndash; Symptom Finder</title>
+    <meta name="description" content="Turn your symptoms into a care plan and find nearby emergency, urgent, or specialist care with Google Maps. Educational information only, not medical advice.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#1B3A57">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Symptom Finder">
+    <script>try{var d=document.documentElement,s=localStorage;d.setAttribute('data-theme',s.getItem('sf-theme')==='dark'?'dark':'light');d.setAttribute('data-fs',s.getItem('sf-fs')||'sm');if(s.getItem('sf-dys')==='on')d.setAttribute('data-dys','on');}catch(e){}</script>
+    <link rel="stylesheet" href="care-finder.css">
+    <link rel="canonical" href="https://your-domain.example/find-care.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Symptom Finder">
+    <meta property="og:title" content="Find Care Near You – Symptom Finder">
+    <meta property="og:description" content="Turn your symptoms into a care plan and find nearby emergency, urgent, or specialist care with Google Maps. Educational information only, not medical advice.">
+    <meta property="og:url" content="https://your-domain.example/find-care.html">
+    <meta property="og:image" content="https://your-domain.example/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Find Care Near You – Symptom Finder">
+    <meta name="twitter:description" content="Turn your symptoms into a care plan and find nearby emergency, urgent, or specialist care with Google Maps. Educational information only, not medical advice.">
+    <meta name="twitter:image" content="https://your-domain.example/og-image.png">
+    <script type="application/ld+json">
+{"@context": "https://schema.org","@graph": [{"@type": "WebPage","name": "Find Care Near You – Symptom Finder","description": "Turn your symptoms into a care plan and find nearby emergency, urgent, or specialist care with Google Maps. Educational information only, not medical advice.","url": "https://your-domain.example/find-care.html","inLanguage": "en","isPartOf": {"@type": "WebSite","name": "Symptom Finder","url": "https://your-domain.example/"},"publisher": {"@type": "Organization","name": "Symptom Finder","url": "https://your-domain.example/","founder": {"@type": "Person","name": "Jacob Moon"},"email": "jacobmoonbusiness@gmail.com"}}]}
+    </script>
+</head>
+<body>
+<nav class="topnav">
+    <div class="inner">
+        <a class="home" href="index.html"><span class="dot"></span>SYMPTOM FINDER</a>
+        <a class="homeico" href="index.html" aria-label="Home" data-i18n-aria="crumb_home" title="Home" data-i18n-title="crumb_home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.6 9.4V20h12.8V9.4"/><path d="M9.6 20v-5.8h4.8V20"/></svg></a>
+    </div>
+    <div class="navsearch"></div>
+    <div class="navrow">
+        <a class="navlink" href="generalsymptoms.html" data-i18n="nav_categories">Symptom Categories</a>
+        <a class="navlink" href="symptoms.html" data-i18n="nav_symptoms">A&ndash;Z Symptoms</a>
+        <a class="navlink" href="ailments.html" data-i18n="nav_ailments">A&ndash;Z Ailments</a>
+        <a class="navlink" href="otc.html" data-i18n="otc_title">OTC Medication Guide</a>
+        <a class="navlink" href="find-care.html" data-i18n="sc_findcare">Find Care Near You</a>
+    </div>
+</nav>
+
+<main class="wrap">
+
+    <header class="site">
+        <div class="brand">SYMPTOM FINDER</div>
+        <div class="tagline" data-i18n="tagline">What's going on? — Find out here!</div>
+    </header>
+
+    <div class="crumbs"><a href="index.html" data-i18n="crumb_home">Home</a> &rsaquo; Find Care</div>
+    <h1 class="cat">&#128205; <span data-i18n="sc_findcare">Find Care Near You</span></h1>
+    <p class="lead" data-t-html="fc.lead">Your symptoms carry over from the Symptom Checker &mdash; edit them here, add your location, and jump straight to nearby care on Google&nbsp;Maps. <b>This is guidance, not a diagnosis.</b></p>
+
+    <div class="emergency" data-t-html="fc.emerg"><b>If this could be an emergency, don't wait.</b> Call <b>911</b> (U.S.) or your local emergency number now &mdash; for example for severe chest pain, trouble breathing, sudden weakness or trouble speaking, severe bleeding, or thoughts of harming yourself (call or text <b>988</b>).</div>
+
+    <div id="fcApp" class="fc-grid">
+        <section class="fc-panel fc-left">
+            <h2 class="fc-h" data-i18n="fc_step1">1 &middot; Your details</h2>
+            <div id="fcEditor"><div class="fc-loading">Loading your symptoms&hellip;</div></div>
+        </section>
+        <section class="fc-panel fc-right">
+            <h2 class="fc-h" data-i18n="fc_step2">2 &middot; Your care plan</h2>
+            <div id="fcPlan"><div class="fc-loading">Building your plan&hellip;</div></div>
+        </section>
+    </div>
+
+    <section class="block">
+        <h2 data-i18n="disclaimer_h">Medical Disclaimer</h2>
+        <div class="disclaimer" data-t-html="fc.disc">
+            <b>This tool does not diagnose and does not recommend a specific hospital.</b> Care-type suggestions are general and based only on the symptoms you enter; they cannot weigh your full history or how serious your situation is. Location results are provided by Google&nbsp;Maps &mdash; Symptom Finder does not verify that any facility is open, in-network, or able to treat you, and the nearest option is not always the right one. Always use your judgment and call ahead when you can. <b>In an emergency, call 911 (U.S.) or your local emergency number immediately.</b> Your symptom and location data stay in your browser and are only sent to Google when you choose to open a map. Use of this site is at your own risk.
+        </div>
+    </section>
+
+    <nav class="footnav">
+        <a href="generalsymptoms.html">&laquo; <span data-i18n="nav_categories">Symptom Categories</span></a>
+        <a href="ailments.html" data-i18n="nav_ailments">A&ndash;Z Ailments</a>
+        <a href="index.html" data-i18n="crumb_home">Home</a>
+        <a href="directory.html" data-i18n="nav_directory">Directory</a>
+    </nav>
+
+</main>
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="a11y.js"></script>
+<script src="background.js"></script>
+<script src="care-finder.js"></script>
+<script src="body-map.js"></script>
+<script src="search.js"></script>
+<script src="loading.js"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+</body>
+</html>
