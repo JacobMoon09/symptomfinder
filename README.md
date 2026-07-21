@@ -1,14 +1,21 @@
-# Symptom Finder — Project Orientation
-
-A handoff description so any developer or AI model can work on this site without
-re-deriving its structure. **Read this before making changes.**
-
 ## What it is
 **Symptom Finder** is a static, multilingual medical-information website. A user picks
 or searches a symptom and gets plain-language explanations of what it might mean, how it
 varies by age/sex, likely causes (color-coded by severity), and where to seek care —
 always framed as **education, not diagnosis**, with sources and disclaimers. It is built
 in the voice of a "senior software designer with a PhD in anatomy and an MD."
+
+
+Link to website: symptomfinder.vercel.app
+
+
+
+# Symptom Finder — Project Orientation
+
+A handoff description so any developer or AI model can work on this site without
+re-deriving its structure. **Read this before making changes.**
+
+
 
 ### Non-negotiable standing requirements (apply to every change)
 - Every medical claim must be accurate and backed by reputable sources (Mayo Clinic,
