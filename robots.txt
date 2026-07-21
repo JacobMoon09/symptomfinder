@@ -4,5 +4,7 @@ Allow: /
 # hidden data files used by the symptom checker (not real pages)
 Disallow: /data-symptoms.html
 Disallow: /data-ailments.html
+# build-time scripts, not part of the site
+Disallow: /tools/
 
-Sitemap: https://your-domain.example/sitemap.xml
+Sitemap: https://symptomfinder.vercel.app/sitemap.xml

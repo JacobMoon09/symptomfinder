@@ -3,7 +3,7 @@
    Pages: network-first (fresh when online, cached when offline).
    Assets (css/js/json/svg): stale-while-revalidate (instant + self-updating).
    Bump CACHE when you change precached files to roll the cache. */
-var CACHE = "sf-v13";
+var CACHE = "sf-v55";
 var CORE = [
   "index.html", "generalsymptoms.html", "ailments.html", "symptoms.html", "find-care.html", "directory.html",
   "otc.html", "glossary.html", "privacy.html",

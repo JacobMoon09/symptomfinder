@@ -147,11 +147,20 @@
 
   /* ---- symptom-checker sidebar ---- */
   var DB = null, chosen = [];   // chosen = [{ id, pain }]
+  /* Conditions the user says they already have, added directly (not inferred from
+     symptoms). Stored as ailment `q` values in localStorage `sf-ailments`; shown pinned
+     at the top of the matches and never fabricate symptoms. */
+  var chosenAil = [];
   function loadChosen() {
     try { chosen = JSON.parse(localStorage.getItem("sf-symptoms")) || []; } catch (e) { chosen = []; }
     chosen = chosen.map(function (c) { return typeof c === "string" ? { id: c, pain: null } : c; });
+    try { chosenAil = JSON.parse(localStorage.getItem("sf-ailments")) || []; } catch (e) { chosenAil = []; }
+    if (!Array.isArray(chosenAil)) chosenAil = [];
   }
   function saveChosen() { try { localStorage.setItem("sf-symptoms", JSON.stringify(chosen)); } catch (e) {} }
+  function saveAil() { try { localStorage.setItem("sf-ailments", JSON.stringify(chosenAil)); } catch (e) {} }
+  function ailByQ(q) { if (!DB) return null; for (var i = 0; i < DB.ailments.length; i++) if (DB.ailments[i].q === q) return DB.ailments[i]; return null; }
+  function hasAil(q) { return chosenAil.indexOf(q) >= 0; }
   function get(dim) { try { return localStorage.getItem("sf-" + dim) || DEF[dim]; } catch (e) { return DEF[dim]; } }
   var PBAND = function (mx) { return mx <= 3 ? "mild" : (mx <= 6 ? "mod" : "sev"); };
   function chosenEntry(id) { for (var i = 0; i < chosen.length; i++) if (chosen[i].id === id) return chosen[i]; return null; }
@@ -187,9 +196,10 @@
           '<div class="sb-selrow" data-dim="sex"><span class="sb-lab" data-i18n="lbl_sex">Sex</span></div>' +
         '</div>' +
         '<div class="sb-section-t" data-i18n="sc_add">Add your symptoms</div>' +
-        '<input type="text" class="sb-search" id="sbSearch" placeholder="Search symptoms (e.g. cough, nausea)…" data-i18n-ph="sc_search" autocomplete="off">' +
+        '<input type="text" class="sb-search" id="sbSearch" placeholder="Search symptoms or conditions…" data-i18n-ph="sc_search_all" autocomplete="off">' +
         '<div class="sb-results" id="sbResults"></div>' +
         '<div class="sb-chosen" id="sbChosen"></div>' +
+        '<div id="sbConditions"></div>' +
         '<div data-bodymap></div>' +
         '<div id="sbSevPain"></div>' +
         '<div class="sb-section-t" data-i18n="sc_matches">Possible matches</div>' +
@@ -262,7 +272,7 @@
     });
   }
   function updateCount() {
-    var n = chosen.length;
+    var n = chosen.length + chosenAil.length;   // symptoms + added conditions
     var t = document.getElementById("sbToggle");
     if (t) { t.classList.toggle("has", n > 0); var c = t.querySelector(".cnt"); if (c) c.textContent = n; }
     var cc = document.querySelector("#sfLaunchCircle .cnt3");
@@ -281,19 +291,57 @@
         (symName(s).toLowerCase().indexOf(q) >= 0 || symDesc(s).toLowerCase().indexOf(q) >= 0 ||
          s.name.toLowerCase().indexOf(q) >= 0 || (s.desc && s.desc.toLowerCase().indexOf(q) >= 0) ||
          aliasHit(s, q));
-    }).slice(0, 8);
+    }).sort(function (a, b) { return symRankKey(a, q) - symRankKey(b, q); }).slice(0, 8);
+    // also match real ailments (conditions) by translated + English name, so the user can
+    // add a known diagnosis directly. Exclude symptom-duplicate records and already-added.
+    var ailHits = DB.ailments.filter(function (a) {
+      return !a.isSymptom && !hasAil(a.q) && ailMatch(a, q);
+    }).sort(function (x, y) { return ailRankKey(x, q) - ailRankKey(y, q); }).slice(0, 5);
     box.className = "sb-results show";
-    box.innerHTML = hits.length ? "" : '<div class="sb-opt">' + T("sc_nomatch_word", "No match — try another word.") + '</div>';
+    box.innerHTML = (hits.length || ailHits.length) ? "" : '<div class="sb-opt">' + T("sc_nomatch_word", "No match — try another word.") + '</div>';
     hits.forEach(function (s) {
       var b = document.createElement("button");
       b.className = "sb-opt";
-      b.innerHTML = "<b>" + symName(s) + "</b> <span class=\"cat\">· " + medLabel(s.catLabel) + "</span>";
+      b.innerHTML = "🔎 <b>" + symName(s) + "</b> <span class=\"cat\">· " + medLabel(s.catLabel) + "</span>";
       b.addEventListener("click", function () {
         chosen.push({ id: s.id, pain: defaultPain(s) }); saveChosen();
         document.getElementById("sbSearch").value = ""; renderResults(""); renderChosen(); renderRank(); updateCount();
       });
       box.appendChild(b);
     });
+    ailHits.forEach(function (a) {
+      var b = document.createElement("button");
+      b.className = "sb-opt sb-opt-cond";
+      b.innerHTML = "🩺 <b>" + ailName(a) + "</b> <span class=\"cat\">· " + T("cond_result", "condition") + "</span>";
+      b.addEventListener("click", function () {
+        chosenAil.push(a.q); saveAil();
+        document.getElementById("sbSearch").value = ""; renderResults(""); renderConditions(); renderRank(); updateCount();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* Chips for conditions the user has added directly. */
+  function renderConditions() {
+    var box = document.getElementById("sbConditions"); if (!box) return;
+    if (!chosenAil.length) { box.innerHTML = ""; return; }
+    var html = '<div class="sb-section-t sb-cond-t" data-i18n="cond_heading">Conditions you have</div><div class="sb-cond-list">';
+    chosenAil.forEach(function (q) {
+      var a = ailByQ(q); if (!a) return;
+      html += '<span class="sb-cond care-' + a.sev + '"><span class="sev sev-' + a.sev + '"></span>' +
+        '<span class="nm">' + ailName(a) + '</span>' +
+        '<span class="sp">' + medLabel(a.specShort) + '</span>' +
+        '<button class="rm" data-q="' + q.replace(/"/g, "&quot;") + '" title="' + T("fc_remove", "Remove") + '">×</button></span>';
+    });
+    box.innerHTML = html + "</div>";
+    box.querySelectorAll(".sb-cond .rm").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var q = btn.getAttribute("data-q");
+        chosenAil = chosenAil.filter(function (x) { return x !== q; });
+        saveAil(); renderConditions(); renderRank(); updateCount();
+      });
+    });
+    if (window.SF_applyI18n) window.SF_applyI18n(box);
   }
 
   function renderChosen() {
@@ -352,6 +400,115 @@
   /* Ailment name: each record carries `k`, the lang-JSON key holding its translated name
      (100 of 193 reuse a key that already existed for the A–Z page or a category cause
      list; the rest got new ail.<slug> keys). Falls back to the DB's English. */
+
+  /* ---- finding a CONDITION by the words people actually use -------------------------
+     Symptoms carry 397 lay-term aliases; ailments carried none, so they matched only an
+     exact substring of their display name. Typing "IBS", "piles" or "high blood pressure"
+     returned nothing, which reads as "conditions can't be added at all" — the exact
+     complaint this fixes. Three additions, all English-side only (like symptom aliases):
+       * normalisation, so a straight apostrophe finds "Swimmer’s Ear" and punctuation
+         in "Guillain-Barré" doesn't block a match;
+       * initials, so IBS / DVT / UTI / PID find the full name;
+       * a curated lay-term map, every target verified to exist in the ailment DB.        */
+  var AIL_ALIAS = {
+    "acid reflux": "gerd",
+    "b12": "vitamin b12 deficiency",
+    "bladder infection": "urinary tract infection",
+    "blood clot": "deep vein thrombosis",
+    "bp": "high blood pressure",
+    "carpal tunnel": "carpal tunnel syndrome",
+    "chest infection": "pneumonia",
+    "clot": "deep vein thrombosis",
+    "cold sore": "cold sores",
+    "copd": "copd",
+    "dementia": "dementia",
+    "dvt": "deep vein thrombosis",
+    "enlarged prostate": "enlarged prostate",
+    "food poisoning": "gastroenteritis",
+    "frozen shoulder": "rotator cuff tear",
+    "gall stones": "gallstones",
+    "gallbladder": "gallstones",
+    "gerd": "gerd",
+    "glandular fever": "mononucleosis",
+    "gord": "gerd",
+    "hay fever": "allergic rhinitis",
+    "heartburn": "gerd",
+    "high blood pressure": "high blood pressure",
+    "hypertension": "high blood pressure",
+    "ibd": "inflammatory bowel disease",
+    "ibs": "irritable bowel syndrome",
+    "iron deficiency": "anemia",
+    "kidney infection": "kidney infection",
+    "kidney stone": "kidney stones",
+    "low iron": "anemia",
+    "mini stroke": "stroke",
+    "ocd": "obsessive-compulsive disorder",
+    "overactive thyroid": "hyperthyroidism",
+    "pcos": "polycystic ovary syndrome",
+    "pid": "pelvic inflammatory disease",
+    "piles": "hemorrhoids",
+    "prostate": "enlarged prostate",
+    "psoriatic": "psoriasis",
+    "ptsd": "post-traumatic stress disorder",
+    "reflux": "gerd",
+    "rheumatoid": "rheumatoid arthritis",
+    "sciatica": "sciatica",
+    "shingles": "shingles",
+    "sinus infection": "sinusitis",
+    "sleep apnoea": "sleep apnea",
+    "stomach bug": "gastroenteritis",
+    "sugar": "diabetes",
+    "tummy bug": "gastroenteritis",
+    "underactive thyroid": "hypothyroidism",
+    "uti": "urinary tract infection",
+    "water infection": "urinary tract infection",
+    "wear and tear arthritis": "osteoarthritis"
+  };
+  function ailNorm(s) {
+    return String(s || "").toLowerCase().replace(/[\u2019'`]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function ailInitials(s) {
+    var w = ailNorm(s).split(" ").filter(function (x) { return x.length > 2; });
+    return w.length > 1 ? w.map(function (x) { return x.charAt(0); }).join("") : "";
+  }
+  function ailWordHit(hay, nq) {
+    // Short queries must hit a WHOLE word. A bare substring made "uti" match
+    // "Hirs(uti)sm" and "pid" match "E(pid)idymitis" — confident-looking nonsense.
+    if (nq.length > 4) return hay.indexOf(nq) >= 0;
+    var w = hay.split(" ");
+    for (var i = 0; i < w.length; i++) if (w[i] === nq) return true;
+    return false;
+  }
+  /* Rank symptom hits before truncating. The list was previously sliced to 8 in raw
+     database order, so a genuine match could be silently cut off by weaker ones that
+     happened to sit earlier in the file — "trouble" put "Difficulty Getting or Keeping an
+     Erection" 11th and it never appeared, even though the nav search (which scores its
+     results) found it fine. Order: exact name, name prefix, name contains, description,
+     alias-only. `ailNorm` is a shared normaliser, not ailment-specific. */
+  function symRankKey(s, q) {
+    var nq = ailNorm(q), n = ailNorm(symName(s)), en = ailNorm(s.name);
+    if (n === nq || en === nq) return 0;
+    if (n.indexOf(nq) === 0 || en.indexOf(nq) === 0) return 1;
+    if (n.indexOf(nq) >= 0 || en.indexOf(nq) >= 0) return 2;
+    if (ailNorm(symDesc(s)).indexOf(nq) >= 0 || ailNorm(s.desc).indexOf(nq) >= 0) return 3;
+    return 4;
+  }
+
+  function ailMatch(a, q) {
+    var nq = ailNorm(q);
+    if (!nq) return false;
+    if (ailWordHit(ailNorm(ailName(a)), nq)) return true;   // translated name
+    if (ailWordHit(ailNorm(a.name), nq)) return true;       // English name
+    if (ailWordHit(ailNorm(a.q), nq)) return true;          // search key
+    if (nq.length >= 3 && ailInitials(a.name) === nq) return true;
+    return AIL_ALIAS[nq] === a.q;
+  }
+  /* Rank an exact or leading name match above a mid-string one. */
+  function ailRankKey(a, q) {
+    var n = ailNorm(ailName(a)) || ailNorm(a.name), nq = ailNorm(q);
+    return n === nq ? 0 : n.indexOf(nq) === 0 ? 1 : 2;
+  }
   function ailName(a) { return a ? (window.SF_bt ? window.SF_bt(a.k, a.name) : a.name) : ""; }
   /* spec / specShort / care / catLabel are short English DB labels with a small set of
      distinct values — translated via the med_<slug> chrome keys. */
@@ -458,19 +615,34 @@
 
   function renderRank() {
     var box = document.getElementById("sbRank"); if (!box || !DB) return;
-    renderSeverePain();
+    renderSeverePain(); renderConditions();
+    var age = get("age"), sex = get("sex");
+    box.innerHTML = "";
+
+    // 1) conditions the user told us they have — pinned at the top, with a badge. Shown
+    //    even when no symptoms are added. Never fabricate symptoms from them.
+    chosenAil.forEach(function (q) {
+      var a = ailByQ(q); if (!a) return;
+      var el = document.createElement("div"); el.className = "sb-rank sb-rank-cond";
+      el.innerHTML =
+        '<div class="rt"><span class="rn">' + ailName(a) + '</span><span class="pct sb-known">' + T("cond_badge", "You told us you have this") + "</span></div>" +
+        '<div class="rmeta"><span class="spec">' + medLabel(a.specShort) + '</span> <span class="care care-' + a.sev + '">' + medLabel(a.care) + "</span></div>" +
+        '<a href="' + a.url + '" target="_blank" rel="noopener">' + T("sc_readnih", "Read on NIH MedlinePlus ›") + "</a>";
+      box.appendChild(el);
+    });
+
+    // 2) symptom-based matches
     if (chosen.length < 1) {
-      box.innerHTML = '<div class="sb-empty">' + T("sc_addmore", "Add one or more symptoms to see possible matching conditions.") + '</div>';
+      if (!chosenAil.length) box.insertAdjacentHTML("beforeend", '<div class="sb-empty">' + T("sc_addmore", "Add one or more symptoms to see possible matching conditions.") + "</div>");
       renderOtc(null); return;
     }
-    var age = get("age"), sex = get("sex");
-    var scored = window.SF_rankAilments(chosen, age, sex).slice(0, 6);
+    // exclude anything already pinned as a known condition, so it isn't listed twice
+    var scored = window.SF_rankAilments(chosen, age, sex).filter(function (x) { return !hasAil(x.a.q); }).slice(0, 6);
     if (!scored.length) {
-      box.innerHTML = '<div class="sb-empty">' + T("sc_nomatch", "No listed condition matches those symptoms together. That doesn’t rule anything out — see a clinician if you’re concerned.") + '</div>';
+      if (!chosenAil.length) box.insertAdjacentHTML("beforeend", '<div class="sb-empty">' + T("sc_nomatch", "No listed condition matches those symptoms together. That doesn’t rule anything out — see a clinician if you’re concerned.") + "</div>");
       renderOtc(null); return;
     }
     renderOtc(scored);
-    box.innerHTML = "";
     // nudge while the picture is still thin — ranking sharpens with more symptoms
     if (chosen.length < 3) {
       var more = document.createElement("div");

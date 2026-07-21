@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://your-domain.example/ailments.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://your-domain.example/symptoms.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://your-domain.example/digestive.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://your-domain.example/directory.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://your-domain.example/fever.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://your-domain.example/find-care.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://your-domain.example/generalsymptoms.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://your-domain.example/glossary.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://your-domain.example/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://your-domain.example/mental.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://your-domain.example/otc.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://your-domain.example/pain.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://your-domain.example/privacy.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://your-domain.example/respiratory.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://your-domain.example/skin.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/ailments.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://symptomfinder.vercel.app/symptoms.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/digestive.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/directory.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/fever.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/find-care.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/generalsymptoms.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/glossary.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/mental.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/otc.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/pain.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/privacy.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/respiratory.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://symptomfinder.vercel.app/skin.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

@@ -14,7 +14,7 @@
 /* reused editor bits (age/sex + search + chips) */
 .fc-selrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .fc-selrow .lab{font-size:calc(11px*var(--fsx));font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;width:34px}
-.fc-selrow button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:5px 11px;font-size:calc(12.5px*var(--fsx));cursor:pointer}
+.fc-selrow button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:var(--radius-lg);padding:5px 11px;font-size:calc(12.5px*var(--fsx));cursor:pointer}
 .fc-selrow button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 .fc-search{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:calc(14px*var(--fsx));background:#fff}
 .fc-results{margin:6px 0 10px;max-height:210px;overflow-y:auto;border:1px solid var(--line);border-radius:9px;display:none}
@@ -23,7 +23,7 @@
 .fc-opt:first-child{border-top:none}
 .fc-opt:hover{background:var(--seek-bg)}
 .fc-opt .cat{font-size:calc(11px*var(--fsx));color:var(--muted)}
-.fc-chip{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;margin-bottom:8px}
+.fc-chip{border:1px solid var(--line);border-radius:var(--radius-lg);padding:9px 11px;background:#fff;margin-bottom:8px}
 .fc-chip .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .fc-chip .nm{font-weight:700;color:var(--ink);font-size:calc(13.5px*var(--fsx))}
 .fc-chip .rm{background:transparent;border:none;color:var(--danger);cursor:pointer;font-size:calc(16px*var(--fsx));line-height:1}
@@ -38,7 +38,7 @@
 .fc-empty{font-size:calc(13px*var(--fsx));color:var(--muted);font-style:italic;padding:6px 0 10px}
 
 /* care level banner */
-.fc-level{border-radius:11px;padding:13px 15px;margin-bottom:14px;font-size:calc(14.5px*var(--fsx));line-height:1.5;border:1px solid var(--line)}
+.fc-level{border-radius:var(--radius-lg);padding:13px 15px;margin-bottom:14px;font-size:calc(14.5px*var(--fsx));line-height:1.5;border:1px solid var(--line)}
 .fc-level b{display:block;font-size:calc(16px*var(--fsx));margin-bottom:2px}
 .fc-level.lv-r{background:var(--danger-bg);border-color:#e7c4bd;color:#5c1f18}
 .fc-level.lv-r b{color:var(--danger)}
@@ -47,7 +47,7 @@
 .fc-level.lv-g b{color:var(--care)}
 
 /* location box */
-.fc-loc{background:var(--bg-soft);border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:14px}
+.fc-loc{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-lg);padding:13px 15px;margin-bottom:14px}
 .fc-locbtn{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border:none;border-radius:9px;
     padding:9px 14px;font-size:calc(13.5px*var(--fsx));font-weight:700;cursor:pointer}
 .fc-locbtn:hover{background:#12293d}
@@ -57,7 +57,7 @@
 .fc-locstatus.err{color:var(--danger)}
 
 /* care option cards + maps buttons */
-.fc-opt-card{border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:10px;background:#fff}
+.fc-opt-card{border:1px solid var(--line);border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:10px;background:#fff}
 .fc-opt-card.top{border-color:var(--accent);box-shadow:0 2px 10px rgba(201,130,10,.14)}
 .fc-oc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px}
 .fc-oc-head .tt{font-weight:800;color:var(--ink);font-size:calc(15px*var(--fsx))}
@@ -113,7 +113,7 @@ html[data-theme="dark"] .fc-map.er:hover{color:var(--on-danger)}
 .fc-otc{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
 .fc-otc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .fc-otc-chip{display:inline-block;background:var(--care-bg);border:1px solid #BFDDD0;color:#183f33;
-    border-radius:16px;padding:4px 11px;font-size:calc(12.5px*var(--fsx));font-weight:700;text-decoration:none}
+    border-radius:var(--radius-lg);padding:4px 11px;font-size:calc(12.5px*var(--fsx));font-weight:700;text-decoration:none}
 .fc-otc-chip:hover{background:var(--care);color:#fff;text-decoration:none}
 .fc-otc-link{display:inline-block;margin-top:2px;font-size:calc(12.5px*var(--fsx));font-weight:700;color:var(--accent-dark)}
 .fc-otc-disc{margin-top:7px;font-size:calc(11px*var(--fsx));color:var(--muted);line-height:1.5}
@@ -127,8 +127,22 @@ html[data-theme="dark"] .fc-map.ph{color:var(--on-care)}
 
 /* ---------- severe-pain notice (any symptom rated >=8/10) ---------- */
 .fc-sevpain{background:var(--danger-bg);border:1px solid #E7C4BD;border-left:5px solid var(--danger);
-    border-radius:11px;padding:12px 15px;margin:0 0 14px;color:#5c1f18;
+    border-radius:var(--radius-lg);padding:12px 15px;margin:0 0 14px;color:#5c1f18;
     font-size:calc(13.5px*var(--fsx));line-height:1.5}
 .fc-sevpain b{display:block;color:var(--danger);font-size:calc(15px*var(--fsx));margin-bottom:3px}
 .fc-sevpain .which{margin-top:6px;font-weight:700;font-size:calc(12px*var(--fsx))}
 html[data-theme="dark"] .fc-sevpain{background:#2A1A18;border-color:#6A2C24;color:#F2D3CD}
+
+/* ---------- conditions the user added directly ---------- */
+.fc-opt-cond .cat{color:var(--accent-dark)}
+.fc-cond-t{font-size:calc(11px*var(--fsx));font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin:8px 0 4px}
+.fc-cond-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.fc-cond{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+    border-left:4px solid var(--muted);border-radius:var(--radius-lg);padding:4px 6px 4px 10px;font-size:calc(12.5px*var(--fsx))}
+.fc-cond.care-g{border-left-color:var(--sg)}.fc-cond.care-y{border-left-color:var(--sy)}.fc-cond.care-r{border-left-color:var(--sr)}
+.fc-cond .nm{font-weight:700}
+.fc-cond .sp{color:var(--muted);font-size:calc(11px*var(--fsx))}
+.fc-cond .rm{background:transparent;border:none;color:var(--muted);font-size:calc(16px*var(--fsx));line-height:1;cursor:pointer;padding:0 2px}
+.fc-cond .rm:hover{color:var(--danger)}
+.fc-map.cond{background:var(--ink)}
+html[data-theme="dark"] .fc-cond{background:var(--surface-strong);border-color:#365069;color:var(--ink)}

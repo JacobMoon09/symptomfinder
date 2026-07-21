@@ -174,13 +174,20 @@
 
   function ls(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
   function setLs(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  // conditions the user says they already have (added directly), as ailment `q` values
+  var chosenAil = [];
   function load() {
     try { chosen = JSON.parse(localStorage.getItem("sf-symptoms")) || []; } catch (e) { chosen = []; }
     chosen = chosen.map(function (c) { return typeof c === "string" ? { id: c, pain: null } : c; });
+    try { chosenAil = JSON.parse(localStorage.getItem("sf-ailments")) || []; } catch (e) { chosenAil = []; }
+    if (!Array.isArray(chosenAil)) chosenAil = [];
     age = ls("sf-age", "adult"); sex = ls("sf-sex", "all"); loc.text = ls("sf-loc", "");
     loc.usingTyped = !!loc.text;
   }
   function save() { setLs("sf-symptoms", JSON.stringify(chosen)); }
+  function saveAil() { setLs("sf-ailments", JSON.stringify(chosenAil)); }
+  function ailByQ(q) { if (!DB) return null; for (var i = 0; i < DB.ailments.length; i++) if (DB.ailments[i].q === q) return DB.ailments[i]; return null; }
+  function hasAil(q) { return chosenAil.indexOf(q) >= 0; }
   function symptomById(id) { return DB && DB.symptoms.filter(function (s) { return s.id === id; })[0]; }
   /* The symptom DB is English-only; translated names/descriptions live in the body
      dictionary (lang/<code>.json, keys sym.<id>.n / sym.<id>.d). Mirrors script.js. */
@@ -205,6 +212,115 @@
   function symDesc(s) { return s ? (window.SF_bt ? window.SF_bt("sym." + s.id + ".d", s.desc) : s.desc) : ""; }
   function nameOf(id) { var s = symptomById(id); return s ? symName(s) : id; }
   // translated ailment name (record carries `k`) + specialty/care labels; mirrors script.js
+
+  /* ---- finding a CONDITION by the words people actually use -------------------------
+     Symptoms carry 397 lay-term aliases; ailments carried none, so they matched only an
+     exact substring of their display name. Typing "IBS", "piles" or "high blood pressure"
+     returned nothing, which reads as "conditions can't be added at all" — the exact
+     complaint this fixes. Three additions, all English-side only (like symptom aliases):
+       * normalisation, so a straight apostrophe finds "Swimmer’s Ear" and punctuation
+         in "Guillain-Barré" doesn't block a match;
+       * initials, so IBS / DVT / UTI / PID find the full name;
+       * a curated lay-term map, every target verified to exist in the ailment DB.        */
+  var AIL_ALIAS = {
+    "acid reflux": "gerd",
+    "b12": "vitamin b12 deficiency",
+    "bladder infection": "urinary tract infection",
+    "blood clot": "deep vein thrombosis",
+    "bp": "high blood pressure",
+    "carpal tunnel": "carpal tunnel syndrome",
+    "chest infection": "pneumonia",
+    "clot": "deep vein thrombosis",
+    "cold sore": "cold sores",
+    "copd": "copd",
+    "dementia": "dementia",
+    "dvt": "deep vein thrombosis",
+    "enlarged prostate": "enlarged prostate",
+    "food poisoning": "gastroenteritis",
+    "frozen shoulder": "rotator cuff tear",
+    "gall stones": "gallstones",
+    "gallbladder": "gallstones",
+    "gerd": "gerd",
+    "glandular fever": "mononucleosis",
+    "gord": "gerd",
+    "hay fever": "allergic rhinitis",
+    "heartburn": "gerd",
+    "high blood pressure": "high blood pressure",
+    "hypertension": "high blood pressure",
+    "ibd": "inflammatory bowel disease",
+    "ibs": "irritable bowel syndrome",
+    "iron deficiency": "anemia",
+    "kidney infection": "kidney infection",
+    "kidney stone": "kidney stones",
+    "low iron": "anemia",
+    "mini stroke": "stroke",
+    "ocd": "obsessive-compulsive disorder",
+    "overactive thyroid": "hyperthyroidism",
+    "pcos": "polycystic ovary syndrome",
+    "pid": "pelvic inflammatory disease",
+    "piles": "hemorrhoids",
+    "prostate": "enlarged prostate",
+    "psoriatic": "psoriasis",
+    "ptsd": "post-traumatic stress disorder",
+    "reflux": "gerd",
+    "rheumatoid": "rheumatoid arthritis",
+    "sciatica": "sciatica",
+    "shingles": "shingles",
+    "sinus infection": "sinusitis",
+    "sleep apnoea": "sleep apnea",
+    "stomach bug": "gastroenteritis",
+    "sugar": "diabetes",
+    "tummy bug": "gastroenteritis",
+    "underactive thyroid": "hypothyroidism",
+    "uti": "urinary tract infection",
+    "water infection": "urinary tract infection",
+    "wear and tear arthritis": "osteoarthritis"
+  };
+  function ailNorm(s) {
+    return String(s || "").toLowerCase().replace(/[\u2019'`]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+  function ailInitials(s) {
+    var w = ailNorm(s).split(" ").filter(function (x) { return x.length > 2; });
+    return w.length > 1 ? w.map(function (x) { return x.charAt(0); }).join("") : "";
+  }
+  function ailWordHit(hay, nq) {
+    // Short queries must hit a WHOLE word. A bare substring made "uti" match
+    // "Hirs(uti)sm" and "pid" match "E(pid)idymitis" — confident-looking nonsense.
+    if (nq.length > 4) return hay.indexOf(nq) >= 0;
+    var w = hay.split(" ");
+    for (var i = 0; i < w.length; i++) if (w[i] === nq) return true;
+    return false;
+  }
+  /* Rank symptom hits before truncating. The list was previously sliced to 8 in raw
+     database order, so a genuine match could be silently cut off by weaker ones that
+     happened to sit earlier in the file — "trouble" put "Difficulty Getting or Keeping an
+     Erection" 11th and it never appeared, even though the nav search (which scores its
+     results) found it fine. Order: exact name, name prefix, name contains, description,
+     alias-only. `ailNorm` is a shared normaliser, not ailment-specific. */
+  function symRankKey(s, q) {
+    var nq = ailNorm(q), n = ailNorm(symName(s)), en = ailNorm(s.name);
+    if (n === nq || en === nq) return 0;
+    if (n.indexOf(nq) === 0 || en.indexOf(nq) === 0) return 1;
+    if (n.indexOf(nq) >= 0 || en.indexOf(nq) >= 0) return 2;
+    if (ailNorm(symDesc(s)).indexOf(nq) >= 0 || ailNorm(s.desc).indexOf(nq) >= 0) return 3;
+    return 4;
+  }
+
+  function ailMatch(a, q) {
+    var nq = ailNorm(q);
+    if (!nq) return false;
+    if (ailWordHit(ailNorm(ailName(a)), nq)) return true;   // translated name
+    if (ailWordHit(ailNorm(a.name), nq)) return true;       // English name
+    if (ailWordHit(ailNorm(a.q), nq)) return true;          // search key
+    if (nq.length >= 3 && ailInitials(a.name) === nq) return true;
+    return AIL_ALIAS[nq] === a.q;
+  }
+  /* Rank an exact or leading name match above a mid-string one. */
+  function ailRankKey(a, q) {
+    var n = ailNorm(ailName(a)) || ailNorm(a.name), nq = ailNorm(q);
+    return n === nq ? 0 : n.indexOf(nq) === 0 ? 1 : 2;
+  }
   function ailName(a) { return a ? (window.SF_bt ? window.SF_bt(a.k, a.name) : a.name) : ""; }
   function medLabel(v) {
     if (!v) return "";
@@ -277,8 +393,9 @@
       '<div data-bodymap></div>' +
       '<div class="fc-sub">' + T("fc_yoursymptoms", "Your symptoms") + "</div>" +
       '<input type="text" class="fc-search" id="fcSearch" placeholder="' +
-        esc(T("sc_search", "Search symptoms (e.g. cough, chest pain)…")) + '" autocomplete="off">' +
+        esc(T("sc_search_all", "Search symptoms or conditions…")) + '" autocomplete="off">' +
       '<div class="fc-results" id="fcResults"></div>' +
+      '<div id="fcConditions"></div>' +
       '<div id="fcChips"></div>';
     box.querySelectorAll(".fc-selrow").forEach(function (r) {
       var dim = r.getAttribute("data-dim");
@@ -295,6 +412,7 @@
     if (window.SF_bodyMap) window.SF_bodyMap.mountAll();
     var search = box.querySelector("#fcSearch");
     search.addEventListener("input", function () { renderResults(search.value.trim().toLowerCase()); });
+    renderConditions();
     renderChips();
   }
   function renderResults(q) {
@@ -307,17 +425,52 @@
         symName(s).toLowerCase().indexOf(q) >= 0 || symDesc(s).toLowerCase().indexOf(q) >= 0 ||
         s.name.toLowerCase().indexOf(q) >= 0 || (s.desc && s.desc.toLowerCase().indexOf(q) >= 0) ||
         aliasHit(s, q));
-    }).slice(0, 8);
+    }).sort(function (a, b) { return symRankKey(a, q) - symRankKey(b, q); }).slice(0, 8);
+    // real ailments (conditions) the user can add as a known diagnosis
+    var ailHits = DB.ailments.filter(function (a) {
+      return !a.isSymptom && !hasAil(a.q) && ailMatch(a, q);
+    }).sort(function (x, y) { return ailRankKey(x, q) - ailRankKey(y, q); }).slice(0, 5);
     box.className = "fc-results show";
-    box.innerHTML = hits.length ? "" : '<div class="fc-opt">' + T("sc_nomatch_word", "No match — try another word.") + "</div>";
+    box.innerHTML = (hits.length || ailHits.length) ? "" : '<div class="fc-opt">' + T("sc_nomatch_word", "No match — try another word.") + "</div>";
     hits.forEach(function (s) {
       var b = document.createElement("button"); b.className = "fc-opt";
-      b.innerHTML = "<b>" + symName(s) + '</b> <span class="cat">· ' + medLabel(s.catLabel) + "</span>";
+      b.innerHTML = "🔎 <b>" + symName(s) + '</b> <span class="cat">· ' + medLabel(s.catLabel) + "</span>";
       b.addEventListener("click", function () {
         chosen.push({ id: s.id, pain: defaultPain(s) }); save();
         document.getElementById("fcSearch").value = ""; renderResults(""); renderChips(); renderPlan();
       });
       box.appendChild(b);
+    });
+    ailHits.forEach(function (a) {
+      var b = document.createElement("button"); b.className = "fc-opt fc-opt-cond";
+      b.innerHTML = "🩺 <b>" + ailName(a) + '</b> <span class="cat">· ' + T("cond_result", "condition") + "</span>";
+      b.addEventListener("click", function () {
+        chosenAil.push(a.q); saveAil();
+        document.getElementById("fcSearch").value = ""; renderResults(""); renderConditions(); renderPlan();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* Chips for conditions the user added directly (Find Care editor). */
+  function renderConditions() {
+    var box = document.getElementById("fcConditions"); if (!box) return;
+    if (!chosenAil.length) { box.innerHTML = ""; return; }
+    var html = '<div class="fc-cond-t">' + T("cond_heading", "Conditions you have") + "</div><div class=\"fc-cond-list\">";
+    chosenAil.forEach(function (q) {
+      var a = ailByQ(q); if (!a) return;
+      html += '<span class="fc-cond care-' + a.sev + '"><span class="sev sev-' + a.sev + '"></span>' +
+        '<span class="nm">' + esc(ailName(a)) + '</span>' +
+        '<span class="sp">' + esc(medLabel(a.specShort)) + '</span>' +
+        '<button class="rm" data-q="' + esc(q) + '" title="' + esc(T("fc_remove", "Remove")) + '">×</button></span>';
+    });
+    box.innerHTML = html + "</div>";
+    box.querySelectorAll(".fc-cond .rm").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var q = btn.getAttribute("data-q");
+        chosenAil = chosenAil.filter(function (x) { return x !== q; });
+        saveAil(); renderConditions(); renderPlan();
+      });
     });
   }
   function renderChips() {
@@ -535,11 +688,19 @@
     var top = DB ? rank().slice(0, 8) : [];
     var emerg = chosen.length ? emergencyMatch(top) : null;
 
+    // worst severity among the conditions the user added directly (for the conditions-only
+    // level styling). Conditions never trigger the acute emergency banner — they are
+    // things the user says they already have, not an acute presentation.
+    var condWorst = null;
+    chosenAil.forEach(function (q) { var a = ailByQ(q); if (!a) return;
+      if (a.sev === "r") condWorst = "r"; else if (a.sev === "y" && condWorst !== "r") condWorst = "y"; else if (!condWorst) condWorst = "g"; });
+
     // tier: null = nothing chosen, "r" = credible emergency, "y" = worth a doctor,
-    // "g" = only mild matches. A red-but-not-ER match (e.g. suspected cancer) lands in
-    // "y": it needs a doctor, not an ambulance.
+    // "g" = only mild matches, "cond" = only conditions added (no symptoms). A red-but-not-
+    // ER match (e.g. suspected cancer) lands in "y": it needs a doctor, not an ambulance.
     var tier;
-    if (!chosen.length) tier = null;
+    if (!chosen.length && !chosenAil.length) tier = null;
+    else if (!chosen.length) tier = "cond";
     else if (emerg) tier = "r";
     else if (top.some(function (x) { return x.a.sev === "r" || x.a.sev === "y"; })) tier = "y";
     else tier = "g";
@@ -547,6 +708,8 @@
     var level;
     if (tier === null) level = { cls: "lv-g", t: T("sc_add", "Add your symptoms"),
       d: T("fc_lv_none_d", "Add symptoms on the left and we’ll suggest the right type of care and find it near you.") };
+    else if (tier === "cond") level = { cls: condWorst === "g" ? "lv-g" : "lv-y", t: T("fc_lv_cond_t", "Care for the conditions you added"),
+      d: T("fc_lv_cond_d", "Below is the type of care usually involved for the condition(s) you added — pick one to find it near you. This does not replace your own doctor’s advice.") };
     else if (tier === "r") level = { cls: "lv-r", t: T("fc_lv_r_t", "Consider urgent or emergency care"),
       d: T("fc_lv_r_d", "What you described closely matches a condition that can be serious. If it is severe, sudden, or getting worse, call 911 (US) or your local emergency number, or go to an emergency room now.") };
     else if (tier === "y") level = { cls: "lv-y", t: T("fc_lv_y_t", "You should see a doctor"),
@@ -560,10 +723,19 @@
       term: "emergency room", cls: "er", top: true,
       why: T("fc_er_why", "What you described closely matches a condition that can be serious. If it is severe or sudden, call 911 (US) or your local emergency number instead of driving.") });
     var seenSpec = {};
+    // care for conditions the user told us about — their specialty, shown first (these are
+    // known diagnoses, so they take precedence over speculative symptom-based specialties)
+    chosenAil.forEach(function (q) {
+      var a = ailByQ(q); if (!a) return;
+      if (tier === "r" && isER(a)) return;
+      if (seenSpec[a.spec]) return; seenSpec[a.spec] = 1;
+      opts.push({ tt: medLabel(a.spec), label: medLabel(a.specShort), term: a.search, top: false, cls: "cond",
+        why: T1("cond_care_why", "For {x} — a condition you told us about.", ailName(a)) });
+    });
     top.forEach(function (x) {
       var a = x.a;
       if (tier === "r" && isER(a)) return; // already covered by the ER card
-      if (seenSpec[a.spec] || Object.keys(seenSpec).length >= 3) return; seenSpec[a.spec] = 1;
+      if (seenSpec[a.spec] || Object.keys(seenSpec).length >= 4) return; seenSpec[a.spec] = 1;
       opts.push({ tt: medLabel(a.spec), label: medLabel(a.specShort), term: a.search, top: false,
         why: x.m > 1 ? T1("fc_spec_why_multi", "Suggested for possible {x} and related matches.", ailName(a))
                      : T1("fc_spec_why", "Suggested for possible {x}.", ailName(a)) });

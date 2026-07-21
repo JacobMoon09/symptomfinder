@@ -1,0 +1,223 @@
+# -*- coding: utf-8 -*-
+# Batch 29 translations. Order per tuple: (es, fr, zh, tl, vi, ko, ru)
+# Preserve HTML tags (<p>,<b>), the literal "911", and all numbers (24, eight, four).
+TR = {
+ # ---------- Decreased urine output (pain.s42) ----------
+ "pain.s42.name": (
+  "Disminución de la orina", "Diminution de la quantité d’urine", "尿量减少",
+  "Nabawasang Pag-ihi", "Lượng nước tiểu giảm", "소변량 감소", "Уменьшение количества мочи"),
+ "pain.s42.sub": (
+  "Orinar mucho menos de lo habitual, o producir muy poca orina durante varias horas",
+  "Uriner beaucoup moins que d’habitude, ou produire très peu d’urine pendant plusieurs heures",
+  "排尿比平时少得多，或数小时内只排出很少的尿液",
+  "Umiihi nang mas kaunti kaysa dati, o napakakaunting ihi sa loob ng ilang oras",
+  "Đi tiểu ít hơn nhiều so với bình thường, hoặc rất ít nước tiểu trong vài giờ",
+  "평소보다 소변을 훨씬 적게 보거나, 몇 시간 동안 소변이 거의 나오지 않음",
+  "Мочеиспускание значительно реже обычного или очень мало мочи за несколько часов"),
+ "pain.s42.intro": (
+  "<p>Orinar mucho menos de lo habitual importa, porque puede significar que al cuerpo le falta líquido, que la vejiga no puede vaciarse, o que los riñones no están funcionando bien. La deshidratación es la causa más común y la más fácil de revertir, pero pasar muy poca orina o ninguna durante varias horas necesita una evaluación urgente.</p>",
+  "<p>Uriner beaucoup moins que d’habitude est important, car cela peut signifier que le corps manque de liquide, que la vessie ne peut pas se vider, ou que les reins ne fonctionnent pas correctement. La déshydratation est la cause la plus fréquente et la plus facile à corriger, mais émettre très peu ou pas d’urine pendant plusieurs heures nécessite une évaluation urgente.</p>",
+  "<p>排尿明显减少值得重视，因为这可能意味着身体缺水、膀胱无法排空，或肾脏功能异常。脱水是最常见也最容易纠正的原因，但若数小时内排尿极少或完全无尿，需要紧急评估。</p>",
+  "<p>Mahalaga ang pag-ihi nang higit na kaunti kaysa dati, dahil maaaring ibig sabihin nito ay kulang sa likido ang katawan, hindi maalis ng pantog ang ihi, o hindi maayos ang paggana ng bato. Ang dehydration ang pinakakaraniwan at pinakamadaling maitama, ngunit ang napakakaunti o walang ihi sa loob ng ilang oras ay nangangailangan ng agarang pagsusuri.</p>",
+  "<p>Đi tiểu ít hơn nhiều so với bình thường là điều đáng lưu ý, vì có thể nghĩa là cơ thể thiếu dịch, bàng quang không thể tống xuất, hoặc thận không hoạt động tốt. Mất nước là nguyên nhân phổ biến nhất và dễ khắc phục nhất, nhưng đi tiểu rất ít hoặc không có nước tiểu trong vài giờ cần được đánh giá khẩn cấp.</p>",
+  "<p>평소보다 소변량이 크게 줄어드는 것은 중요합니다. 몸에 수분이 부족하거나, 방광이 비워지지 못하거나, 신장이 제대로 기능하지 못한다는 뜻일 수 있기 때문입니다. 탈수가 가장 흔하고 가장 쉽게 되돌릴 수 있는 원인이지만, 몇 시간 동안 소변이 거의 또는 전혀 나오지 않으면 응급 평가가 필요합니다.</p>",
+  "<p>Значительное уменьшение количества мочи важно, поскольку может означать нехватку жидкости в организме, невозможность опорожнить мочевой пузырь или нарушение работы почек. Обезвоживание — самая частая и легче всего устранимая причина, но выделение очень малого количества мочи или её отсутствие в течение нескольких часов требует срочной оценки.</p>"),
+ "pain.s42.c0.n": (
+  "Deshidratación", "Déshydratation", "脱水", "Dehydration", "Mất nước", "탈수", "Обезвоживание"),
+ "pain.s42.c0.t": (
+  "la causa más común: con vómitos, diarrea, calor o simplemente no beber lo suficiente, el cuerpo concentra y conserva la orina",
+  "la cause la plus fréquente — en cas de vomissements, de diarrhée, de chaleur ou simplement d’apport insuffisant, le corps concentre et conserve l’urine",
+  "最常见的原因——呕吐、腹泻、高温或单纯饮水不足时，身体会浓缩并保留尿液",
+  "ang pinakakaraniwang sanhi — sa pagsusuka, pagtatae, init, o kulang lang na pag-inom, kinokonsentra at itinitipid ng katawan ang ihi",
+  "nguyên nhân thường gặp nhất — khi nôn, tiêu chảy, nóng bức hoặc đơn giản là uống không đủ, cơ thể cô đặc và giữ nước tiểu",
+  "가장 흔한 원인 — 구토, 설사, 더위, 또는 단순히 물을 적게 마시면 몸이 소변을 농축해 아껴 둡니다",
+  "самая частая причина — при рвоте, диарее, жаре или просто недостаточном питье организм концентрирует и сберегает мочу"),
+ "pain.s42.c1.n": (
+  "Enfermedad renal crónica", "Maladie rénale chronique", "慢性肾病",
+  "Chronic kidney disease", "Bệnh thận mạn", "만성 콩팥병", "Хроническая болезнь почек"),
+ "pain.s42.c1.t": (
+  "un descenso gradual de la función renal, a menudo con hinchazón, cansancio y cambios en la cantidad que se orina a lo largo de meses",
+  "un déclin progressif de la fonction rénale, souvent avec des œdèmes, de la fatigue et des changements de la quantité émise sur plusieurs mois",
+  "肾功能逐渐下降，常在数月内伴有水肿、疲乏和尿量变化",
+  "unti-unting paghina ng paggana ng bato, madalas na may pamamaga, pagkapagod, at pagbabago sa dami ng ihi sa loob ng mga buwan",
+  "sự suy giảm dần chức năng thận, thường kèm phù, mệt mỏi và thay đổi lượng nước tiểu qua nhiều tháng",
+  "신장 기능이 서서히 떨어지는 것으로, 여러 달에 걸쳐 부종, 피로, 소변량 변화가 동반되는 경우가 많습니다",
+  "постепенное снижение функции почек, часто с отёками, усталостью и изменением количества мочи в течение месяцев"),
+ "pain.s42.c2.n": (
+  "Una obstrucción (retención urinaria)", "Un blocage (rétention urinaire)", "尿路梗阻（尿潴留）",
+  "Isang barado (urinary retention)", "Tắc nghẽn (bí tiểu)", "폐색(요폐)", "Блокировка (задержка мочи)"),
+ "pain.s42.c2.t": (
+  "se produce orina pero no puede salir: una parte baja del vientre llena y dolorosa con poco o nada de orina necesita un vaciado rápido",
+  "l’urine est produite mais ne peut pas sortir — un bas-ventre plein et douloureux avec peu ou pas d’urine nécessite un drainage rapide",
+  "尿液在生成但排不出——下腹部充盈疼痛且排尿极少或无尿，需要尽快导尿排空",
+  "gumagawa ng ihi ngunit hindi ito makalabas — ang puno at masakit na ibabang tiyan na may kaunti o walang ihi ay kailangan ng agarang pag-alis",
+  "nước tiểu vẫn được tạo ra nhưng không thoát ra được — bụng dưới căng đầy và đau kèm rất ít hoặc không có nước tiểu cần được dẫn lưu sớm",
+  "소변은 만들어지지만 나올 수 없는 상태 — 아랫배가 가득 차 아프면서 소변이 거의 또는 전혀 없으면 신속한 배뇨(도뇨)가 필요합니다",
+  "моча вырабатывается, но не может выйти — полный болезненный низ живота при малом количестве мочи или её отсутствии требует быстрого выведения"),
+ "pain.s42.c3.n": (
+  "Lesión renal aguda", "Insuffisance rénale aiguë", "急性肾损伤",
+  "Akmang pinsala sa bato", "Tổn thương thận cấp", "급성 콩팥 손상", "Острое повреждение почек"),
+ "pain.s42.c3.t": (
+  "una caída repentina de la función renal por una enfermedad, deshidratación o medicamentos, a menudo con hinchazón, confusión o falta de aire, y que necesita tratamiento urgente",
+  "une chute brutale de la fonction rénale due à une maladie, une déshydratation ou des médicaments, souvent avec des œdèmes, une confusion ou un essoufflement, nécessitant un traitement urgent",
+  "因疾病、脱水或药物导致肾功能骤降，常伴水肿、意识模糊或气促，需要紧急治疗",
+  "biglaang pagbaba ng paggana ng bato dahil sa sakit, dehydration, o gamot — madalas na may pamamaga, pagkalito, o hirap sa paghinga, at nangangailangan ng agarang paggamot",
+  "sự suy giảm đột ngột chức năng thận do bệnh, mất nước hoặc thuốc — thường kèm phù, lú lẫn hoặc khó thở, và cần điều trị khẩn cấp",
+  "질병, 탈수, 약물로 인해 신장 기능이 갑자기 떨어지는 것으로, 흔히 부종·혼동·호흡곤란이 동반되며 응급 치료가 필요합니다",
+  "внезапное падение функции почек из-за болезни, обезвоживания или лекарств — часто с отёками, спутанностью сознания или одышкой, требует срочного лечения"),
+ "pain.s42.n0": (
+  "Menos pañales mojados de lo habitual —menos de unos cuatro en 24 horas, o ningún pañal mojado durante ocho horas— junto con boca seca, ausencia de lágrimas o una fontanela hundida significa que el bebé debe ser visto con urgencia.",
+  "Moins de couches mouillées que d’habitude — moins de quatre environ en 24 heures, ou aucune couche mouillée pendant huit heures — avec une bouche sèche, une absence de larmes ou une fontanelle creusée, signifie que le bébé doit être vu en urgence.",
+  "尿湿的尿布比平时少——24 小时内不到约四片，或八小时没有湿尿布——并伴口干、无泪或囟门凹陷，意味着婴儿需要紧急就医。",
+  "Mas kaunting basang lampin kaysa dati — mas mababa sa mga apat sa loob ng 24 oras, o walang basang lampin sa loob ng walong oras — kasama ng tuyong bibig, walang luha, o lubog na bumbunan ay nangangahulugang kailangang agarang matingnan ang sanggol.",
+  "Ít tã ướt hơn bình thường — dưới khoảng bốn tã trong 24 giờ, hoặc không có tã ướt nào trong tám giờ — kèm khô miệng, không có nước mắt, hoặc thóp lõm nghĩa là bé cần được khám khẩn cấp.",
+  "평소보다 젖은 기저귀가 적고 — 24시간에 약 네 장 미만이거나 여덟 시간 동안 젖은 기저귀가 없음 — 입이 마르거나 눈물이 없거나 대천문이 꺼져 있으면 아기를 즉시 진료받게 해야 합니다.",
+  "Меньше мокрых подгузников, чем обычно — менее примерно четырёх за 24 часа или ни одного за восемь часов — вместе с сухостью во рту, отсутствием слёз или запавшим родничком означает, что ребёнка нужно срочно показать врачу."),
+ "pain.s42.n1": (
+  "Los adultos mayores son más propensos a la lesión renal durante una enfermedad, y algunos medicamentos habituales (diuréticos, antiinflamatorios y fármacos para la presión) pueden empeorarla. Una disminución de la orina durante una enfermedad debe revisarse pronto.",
+  "Les personnes âgées sont plus exposées à l’atteinte rénale pendant une maladie, et certains médicaments courants (diurétiques, anti-inflammatoires et traitements de la tension) peuvent l’aggraver. Une diminution des urines pendant une maladie doit être évaluée rapidement.",
+  "老年人在患病期间更易发生肾损伤，某些常用药物（利尿剂、抗炎药和降压药）可能加重病情。患病期间尿量减少应尽早评估。",
+  "Mas madaling magkaroon ng pinsala sa bato ang mga nakatatanda habang may sakit, at ang ilang karaniwang gamot (water tablets, anti-inflammatories, at gamot sa presyon) ay maaaring magpalala nito. Ang nabawasang ihi habang may sakit ay dapat suriin agad.",
+  "Người lớn tuổi dễ bị tổn thương thận hơn khi mắc bệnh, và một số thuốc thông dụng (thuốc lợi tiểu, thuốc kháng viêm và thuốc huyết áp) có thể làm nặng thêm. Lượng nước tiểu giảm khi đang bệnh cần được xem xét sớm.",
+  "고령자는 질병 중 신장 손상이 더 잘 생기며, 흔히 쓰는 일부 약물(이뇨제, 소염진통제, 혈압약)이 이를 악화시킬 수 있습니다. 아픈 동안 소변량이 줄면 조속히 진료받아야 합니다.",
+  "Пожилые люди более подвержены повреждению почек во время болезни, и некоторые распространённые лекарства (мочегонные, противовоспалительные и препараты от давления) могут это усугубить. Уменьшение мочи во время болезни следует оценить быстро."),
+ "pain.s42.care0": (
+  "<b>Si por lo demás se encuentra bien, beba más líquidos</b> y observe si la cantidad vuelve a la normalidad en unas horas. Anote si hay vómitos, diarrea, fiebre o medicamentos nuevos, y si está orinando pequeñas cantidades o nada en absoluto.",
+  "<b>Si vous allez bien par ailleurs, buvez davantage</b> et voyez si la quantité redevient normale en quelques heures. Notez les vomissements, la diarrhée, la fièvre ou les nouveaux médicaments, et si vous urinez de petites quantités ou pas du tout.",
+  "<b>如果您总体状况良好，请多喝水</b>，观察数小时内尿量是否恢复正常。记录是否有呕吐、腹泻、发热或新用药物，以及您是排出少量尿液还是完全没有。",
+  "<b>Kung maayos ka naman, uminom ng mas maraming likido</b> at tingnan kung bumalik sa normal ang dami sa loob ng ilang oras. Tandaan kung may pagsusuka, pagtatae, lagnat, o bagong gamot, at kung kaunti ang naiihi mo o wala talaga.",
+  "<b>Nếu bạn vẫn khỏe, hãy uống nhiều nước hơn</b> và xem lượng nước tiểu có trở lại bình thường trong vài giờ không. Ghi lại nếu có nôn, tiêu chảy, sốt hoặc thuốc mới, và bạn đi được ít hay hoàn toàn không.",
+  "<b>다른 이상이 없다면 수분을 더 섭취하고</b> 몇 시간 안에 소변량이 정상으로 돌아오는지 살펴보세요. 구토, 설사, 발열, 새로 시작한 약이 있는지, 소변이 조금 나오는지 전혀 없는지 기록하세요.",
+  "<b>Если в остальном вы чувствуете себя хорошо, пейте больше жидкости</b> и посмотрите, вернётся ли объём к норме за несколько часов. Отметьте рвоту, диарею, лихорадку или новые лекарства, а также выделяете ли вы небольшое количество мочи или совсем ничего."),
+ "pain.s42.care1": (
+  "<b>La atención primaria o un especialista en riñón</b> debe revisar una cantidad de orina que sigue baja, o que se acompaña de hinchazón de tobillos, cansancio o un problema renal conocido: un análisis de sangre y orina comprueba la función renal.",
+  "<b>Le médecin traitant ou un néphrologue</b> doit évaluer une quantité d’urine qui reste faible, ou qui s’accompagne d’œdèmes des chevilles, de fatigue ou d’une maladie rénale connue — une prise de sang et une analyse d’urine vérifient la fonction rénale.",
+  "<b>初级保健医生或肾脏专科医生</b>应评估持续偏少的尿量，或伴有脚踝水肿、疲乏或已知肾脏疾病的情况——血液和尿液检查可评估肾功能。",
+  "<b>Primary care o espesyalista sa bato</b> ang dapat sumuri sa ihi na nananatiling kaunti, o may kasamang pamamaga ng bukung-bukong, pagkapagod, o kilalang problema sa bato — sinusuri ng blood at urine test ang paggana ng bato.",
+  "<b>Bác sĩ chăm sóc ban đầu hoặc bác sĩ thận</b> nên đánh giá lượng nước tiểu vẫn thấp, hoặc kèm phù mắt cá chân, mệt mỏi hay bệnh thận đã biết — xét nghiệm máu và nước tiểu kiểm tra chức năng thận.",
+  "<b>1차 진료 또는 신장 전문의</b>가 소변량이 계속 적거나 발목 부종·피로·기존 신장 질환이 동반되는 경우를 진찰해야 합니다 — 혈액·소변 검사로 신장 기능을 확인합니다.",
+  "<b>Врач общей практики или нефролог</b> должен обследовать стойко низкий объём мочи или сочетание с отёками лодыжек, усталостью либо известной болезнью почек — анализы крови и мочи проверят функцию почек."),
+ "pain.s42.care2": (
+  "<b>Urgencias / 911</b> si pasa poca o ninguna orina durante varias horas, no puede orinar con el vientre lleno y dolorido, o tiene menos orina junto con confusión, falta de aire, hinchazón o vómitos intensos.",
+  "<b>Urgences / 911</b> si vous émettez peu ou pas d’urine pendant plusieurs heures, si vous ne pouvez pas uriner avec un ventre plein et douloureux, ou si la baisse s’accompagne de confusion, d’essoufflement, d’œdèmes ou de vomissements importants.",
+  "<b>急诊 / 911</b>：如果数小时内排尿极少或无尿、腹部充盈疼痛却无法排尿，或尿量减少并伴意识模糊、气促、水肿或剧烈呕吐。",
+  "<b>ER / 911</b> kung kaunti o walang naiihi sa loob ng ilang oras, hindi makaihi na puno at masakit ang tiyan, o may nabawasang ihi kasama ng pagkalito, hirap sa paghinga, pamamaga, o matinding pagsusuka.",
+  "<b>Cấp cứu / 911</b> nếu bạn đi tiểu rất ít hoặc không có trong vài giờ, không thể đi tiểu khi bụng căng đầy và đau, hoặc lượng nước tiểu giảm kèm lú lẫn, khó thở, phù hay nôn nhiều.",
+  "<b>응급실 / 911</b>: 몇 시간 동안 소변이 거의 또는 전혀 없거나, 배가 가득 차 아픈데 소변을 볼 수 없거나, 소변량 감소와 함께 혼동·호흡곤란·부종·심한 구토가 있을 때.",
+  "<b>Скорая / 911</b>, если вы выделяете мало мочи или не выделяете совсем в течение нескольких часов, не можете помочиться при полном болезненном животе, либо снижение сопровождается спутанностью сознания, одышкой, отёками или сильной рвотой."),
+ "pain.s42.seek": (
+  "Busque atención urgente si pasa muy poca orina o ninguna durante varias horas, no puede orinar en absoluto, o tiene poca orina junto con confusión, falta de aire o hinchazón. Una cantidad baja durante una enfermedad pasajera igualmente debe revisarse.",
+  "Consultez en urgence si vous émettez très peu ou pas d’urine pendant plusieurs heures, si vous ne pouvez plus uriner du tout, ou en cas de faible quantité avec confusion, essoufflement ou œdèmes. Une baisse pendant une maladie passagère doit tout de même être évaluée.",
+  "如果数小时内排尿极少或无尿、完全无法排尿，或尿量减少并伴意识模糊、气促或水肿，请紧急就医。即使是在一次短暂疾病期间出现的尿量减少，也应就医评估。",
+  "Humanap ng agarang lunas kung napakakaunti o walang naiihi sa loob ng ilang oras, hindi ka makaihi, o may kaunting ihi kasama ng pagkalito, hirap sa paghinga, o pamamaga. Ang kaunting ihi habang may lumilipas na sakit ay dapat pa ring suriin.",
+  "Hãy tìm chăm sóc khẩn cấp nếu bạn đi tiểu rất ít hoặc không có trong vài giờ, không thể đi tiểu chút nào, hoặc lượng ít kèm lú lẫn, khó thở hay phù. Lượng nước tiểu giảm trong một đợt bệnh thoáng qua vẫn nên được kiểm tra.",
+  "몇 시간 동안 소변이 거의 없거나 전혀 없거나, 소변을 전혀 볼 수 없거나, 소변량 감소와 함께 혼동·호흡곤란·부종이 있으면 응급 진료를 받으세요. 지나가는 질병 중의 소변량 감소도 진료로 확인해야 합니다.",
+  "Обратитесь за неотложной помощью, если в течение нескольких часов выделяется очень мало мочи или её нет совсем, если вы совсем не можете помочиться, либо при малом объёме со спутанностью сознания, одышкой или отёками. Снижение во время преходящей болезни всё равно следует оценить."),
+
+ # ---------- Red streak from a wound (skin.s25) ----------
+ "skin.s25.name": (
+  "Línea roja que se extiende desde una herida o zona infectada",
+  "Traînée rouge s’étendant depuis une plaie ou une zone infectée",
+  "从伤口或感染部位蔓延的红线",
+  "Pulang Guhit na Kumakalat Mula sa Sugat o Impektadong Bahagi",
+  "Vệt đỏ lan từ vết thương hoặc vùng nhiễm trùng",
+  "상처나 감염 부위에서 번지는 붉은 줄",
+  "Красная полоса, распространяющаяся от раны или инфицированного участка"),
+ "skin.s25.sub": (
+  "Una línea o franja roja que sube por un brazo o una pierna desde un corte, una picadura o una zona infectada, a veces con dolor a lo largo de la línea",
+  "Une ligne ou une traînée rouge remontant le long d’un bras ou d’une jambe depuis une coupure, une piqûre ou une zone infectée, parfois douloureuse sur son trajet",
+  "从割伤、叮咬或感染部位沿手臂或腿部向上蔓延的红线或红纹，有时沿线有压痛",
+  "Isang pulang linya o guhit na umaakyat sa braso o binti mula sa hiwa, kagat, o impektadong bahagi, minsan may sakit sa daan ng guhit",
+  "Một đường hoặc vệt đỏ chạy lên cánh tay hay chân từ vết cắt, vết cắn hoặc vùng nhiễm trùng, đôi khi đau dọc theo vệt",
+  "베인 상처, 물린 자리, 감염 부위에서 팔이나 다리를 따라 올라가는 붉은 선 또는 줄로, 때로 그 선을 따라 압통이 있음",
+  "Красная линия или полоса, поднимающаяся по руке или ноге от пореза, укуса или инфицированного участка, иногда болезненная по ходу"),
+ "skin.s25.intro": (
+  "<p>Una línea o franja roja que se aleja de una herida, una picadura o una zona infectada es una señal de alarma de que la infección está avanzando por los vasos linfáticos o a través de la piel. No es algo para observar y esperar: necesita atención médica el mismo día, y los antibióticos suelen resolverla rápido cuando se empiezan pronto.</p>",
+  "<p>Une ligne ou une traînée rouge s’éloignant d’une plaie, d’une piqûre ou d’une zone infectée est un signal d’alarme : l’infection progresse le long des vaisseaux lymphatiques ou dans la peau. Ce n’est pas une situation où l’on attend de voir — elle nécessite des soins le jour même, et les antibiotiques la font généralement céder rapidement s’ils sont commencés tôt.</p>",
+  "<p>从伤口、叮咬处或感染部位向外蔓延的红线或红纹是一个警示信号，说明感染正沿淋巴管或经皮肤扩散。这不是可以观察等待的情况——需要当天就医，早期使用抗生素通常能迅速控制。</p>",
+  "<p>Ang pulang linya o guhit na kumakalat palayo sa sugat, kagat, o impektadong bahagi ay babala na kumakalat ang impeksiyon sa mga daluyan ng lymph o sa balat. Hindi ito dapat hintayin lamang — kailangan ng lunas sa parehong araw, at kadalasang mabilis itong gumagaling sa antibiotics kung maagang sisimulan.</p>",
+  "<p>Một đường hoặc vệt đỏ lan ra khỏi vết thương, vết cắn hoặc vùng nhiễm trùng là dấu hiệu cảnh báo nhiễm trùng đang đi theo mạch bạch huyết hoặc lan trong da. Đây không phải tình huống để chờ xem — cần được khám ngay trong ngày, và kháng sinh thường kiểm soát nhanh nếu bắt đầu sớm.</p>",
+  "<p>상처, 물린 자리, 감염 부위에서 뻗어 나가는 붉은 선이나 줄은 감염이 림프관을 따라 또는 피부를 통해 번지고 있다는 경고 신호입니다. 지켜보며 기다릴 상황이 아니라 당일 진료가 필요하며, 일찍 시작한 항생제로 대개 빠르게 가라앉습니다.</p>",
+  "<p>Красная линия или полоса, отходящая от раны, укуса или инфицированного участка, — тревожный признак того, что инфекция распространяется по лимфатическим сосудам или через кожу. Это не тот случай, когда можно наблюдать и ждать: нужна помощь в тот же день, и антибиотики обычно быстро её останавливают, если начать рано.</p>"),
+ "skin.s25.c0.n": (
+  "Celulitis (infección cutánea que se extiende)", "Cellulite (infection cutanée qui s’étend)", "蜂窝织炎（扩散性皮肤感染）",
+  "Cellulitis (kumakalat na impeksiyon sa balat)", "Viêm mô tế bào (nhiễm trùng da lan rộng)", "연조직염(번지는 피부 감염)", "Целлюлит (распространяющаяся инфекция кожи)"),
+ "skin.s25.c0.t": (
+  "una zona de piel caliente, roja, dolorosa y que se extiende alrededor de una lesión de la piel: se trata con antibióticos",
+  "une zone de peau chaude, rouge, sensible et qui s’étend autour d’une effraction cutanée — traitée par antibiotiques",
+  "皮肤破损周围出现发热、发红、触痛且不断扩大的区域——用抗生素治疗",
+  "isang mainit, mapula, masakit, at kumakalat na bahagi ng balat sa paligid ng sugat — ginagamot ng antibiotics",
+  "một vùng da nóng, đỏ, đau và lan rộng quanh chỗ da bị tổn thương — điều trị bằng kháng sinh",
+  "피부가 헐린 부위 주변으로 뜨겁고 붉고 아프며 번지는 피부 — 항생제로 치료합니다",
+  "горячий, красный, болезненный и расширяющийся участок кожи вокруг её повреждения — лечится антибиотиками"),
+ "skin.s25.c1.n": (
+  "Linfangitis (infección que asciende por la extremidad)", "Lymphangite (infection remontant le membre)", "淋巴管炎（感染沿肢体上行）",
+  "Lymphangitis (impeksiyong umaakyat sa braso o binti)", "Viêm mạch bạch huyết (nhiễm trùng lan lên chi)", "림프관염(팔다리를 타고 오르는 감염)", "Лимфангит (инфекция, поднимающаяся по конечности)"),
+ "skin.s25.c1.t": (
+  "la clásica línea roja que sube por la extremidad desde una herida, a menudo con ganglios sensibles e hinchados y fiebre: necesita antibióticos urgentes",
+  "la traînée rouge classique remontant le membre depuis une plaie, souvent avec des ganglions sensibles et gonflés et de la fièvre — nécessite des antibiotiques en urgence",
+  "从伤口沿肢体上行的典型红线，常伴淋巴结压痛肿大和发热——需要紧急使用抗生素",
+  "ang klasikong pulang guhit na umaakyat sa braso o binti mula sa sugat, madalas na may masakit at namamagang kulani at lagnat — kailangan ng agarang antibiotics",
+  "vệt đỏ điển hình chạy lên chi từ vết thương, thường kèm hạch sưng đau và sốt — cần kháng sinh khẩn cấp",
+  "상처에서 팔다리를 따라 올라가는 전형적인 붉은 줄로, 흔히 압통이 있는 부은 림프절과 발열이 동반됩니다 — 긴급한 항생제가 필요합니다",
+  "классическая красная полоса, поднимающаяся по конечности от раны, часто с болезненными увеличенными лимфоузлами и лихорадкой — требует срочных антибиотиков"),
+ "skin.s25.c2.n": (
+  "Sepsis (infección extendida por todo el cuerpo)", "Sepsis (infection généralisée)", "脓毒症（感染扩散至全身）",
+  "Sepsis (impeksiyong kumakalat sa buong katawan)", "Nhiễm khuẩn huyết (nhiễm trùng lan toàn thân)", "패혈증(전신으로 번진 감염)", "Сепсис (инфекция, распространившаяся по организму)"),
+ "skin.s25.c2.t": (
+  "una infección que se extiende con fiebre o escalofríos, latido rápido, confusión o sensación de gravedad es una urgencia médica",
+  "une infection qui s’étend avec fièvre ou frissons, un cœur rapide, une confusion ou un sentiment de grande fatigue est une urgence médicale",
+  "感染扩散并伴发热或寒战、心跳加快、意识模糊或极度不适，属于医疗急症",
+  "ang kumakalat na impeksiyon na may lagnat o panginginig, mabilis na tibok ng puso, pagkalito, o pakiramdam na napakasama ay isang medikal na emergency",
+  "nhiễm trùng lan rộng kèm sốt hoặc rét run, tim đập nhanh, lú lẫn hoặc cảm thấy rất mệt là một cấp cứu y khoa",
+  "발열이나 오한, 빠른 심박, 혼동, 심하게 아픈 느낌을 동반하며 번지는 감염은 응급 상황입니다",
+  "распространяющаяся инфекция с лихорадкой или ознобом, учащённым сердцебиением, спутанностью сознания или очень плохим самочувствием — неотложное состояние"),
+ "skin.s25.n0": (
+  "Los adultos mayores, y cualquier persona con diabetes, un sistema inmunitario debilitado o mala circulación, pueden desarrollar una infección grave y extendida con poco dolor y solo febrícula: no espere a que tenga un aspecto llamativo para buscar atención.",
+  "Les personnes âgées, et toute personne diabétique, immunodéprimée ou ayant une mauvaise circulation, peuvent développer une infection grave et étendue avec peu de douleur et une fièvre modérée — n’attendez pas qu’elle soit spectaculaire pour consulter.",
+  "老年人，以及患有糖尿病、免疫力低下或循环不良的人，可能在疼痛轻微、仅有低热的情况下发生严重的扩散性感染——不要等到看起来很严重才就医。",
+  "Ang mga nakatatanda, at sinumang may diabetes, mahinang immune system, o mahinang sirkulasyon, ay maaaring magkaroon ng malubhang kumakalat na impeksiyon na may kaunting sakit at banayad na lagnat lamang — huwag hintaying tumindi ang itsura bago magpatingin.",
+  "Người lớn tuổi, và bất kỳ ai bị tiểu đường, suy giảm miễn dịch hoặc tuần hoàn kém, có thể bị nhiễm trùng lan rộng nghiêm trọng mà ít đau và chỉ sốt nhẹ — đừng đợi đến khi trông thật nặng mới đi khám.",
+  "고령자와 당뇨병, 면역 저하, 혈액 순환이 나쁜 사람은 통증이 거의 없고 미열만 있는 상태로도 심각한 번짐 감염이 생길 수 있습니다 — 눈에 띄게 심해질 때까지 기다리지 마세요.",
+  "У пожилых людей, а также при диабете, ослабленном иммунитете или плохом кровообращении тяжёлая распространяющаяся инфекция может протекать с небольшой болью и лишь незначительной температурой — не ждите драматичной картины, чтобы обратиться за помощью."),
+ "skin.s25.care0": (
+  "<b>No trate esto solo en casa.</b> Lave la herida con suavidad, cúbrala y marque el borde del enrojecimiento con un bolígrafo anotando la hora: eso le muestra al clínico con qué rapidez se extiende. Organice ser visto el mismo día.",
+  "<b>Ne traitez pas cela seul à la maison.</b> Nettoyez doucement la plaie, couvrez-la, et tracez au stylo le bord de la rougeur en notant l’heure — cela montre au soignant à quelle vitesse elle s’étend. Faites-vous examiner le jour même.",
+  "<b>不要仅在家自行处理。</b>轻轻清洗伤口并覆盖，用笔标出发红范围的边缘并记下时间——这能让医生了解扩散速度。请安排当天就诊。",
+  "<b>Huwag itong gamutin nang mag-isa sa bahay.</b> Dahan-dahang hugasan ang sugat, takpan ito, at markahan ng bolpen ang gilid ng pamumula at isulat ang oras — ipinapakita nito sa clinician kung gaano kabilis kumakalat. Magpatingin sa parehong araw.",
+  "<b>Đừng tự xử lý ở nhà.</b> Rửa nhẹ vết thương, che lại, và dùng bút đánh dấu mép vùng đỏ kèm ghi giờ — điều đó cho nhân viên y tế biết nó lan nhanh thế nào. Hãy thu xếp đi khám ngay trong ngày.",
+  "<b>집에서 혼자 치료하지 마세요.</b> 상처를 부드럽게 씻고 덮은 뒤, 붉어진 가장자리를 펜으로 표시하고 시각을 적어 두세요 — 얼마나 빨리 번지는지 의료진에게 알려 줍니다. 당일 진료를 잡으세요.",
+  "<b>Не лечите это дома в одиночку.</b> Осторожно промойте рану, закройте её и обведите ручкой край покраснения, отметив время — это покажет врачу, насколько быстро оно распространяется. Запишитесь на приём в тот же день."),
+ "skin.s25.care1": (
+  "<b>La atención primaria o un servicio de urgencias el mismo día</b> debe evaluar cualquier línea roja que salga de una herida: los antibióticos precoces suelen detenerla rápido, y la herida puede necesitar limpieza o drenaje.",
+  "<b>Le médecin traitant ou un service de soins urgents le jour même</b> doit évaluer toute traînée rouge partant d’une plaie — des antibiotiques précoces l’arrêtent généralement vite, et la plaie peut nécessiter un nettoyage ou un drainage.",
+  "<b>当天的初级保健或紧急护理</b>应评估任何从伤口延伸的红线——早期使用抗生素通常能迅速阻止扩散，伤口可能需要清创或引流。",
+  "<b>Primary care o urgent care sa parehong araw</b> ang dapat sumuri sa anumang pulang guhit mula sa sugat — ang maagang antibiotics ay kadalasang mabilis itong pumipigil, at maaaring kailanganin ng paglilinis o pagpapatulo ang sugat.",
+  "<b>Bác sĩ chăm sóc ban đầu hoặc cơ sở cấp cứu trong ngày</b> nên đánh giá bất kỳ vệt đỏ nào từ vết thương — kháng sinh sớm thường ngăn chặn nhanh, và vết thương có thể cần làm sạch hoặc dẫn lưu.",
+  "<b>당일 1차 진료 또는 응급 진료</b>에서 상처에서 뻗은 붉은 줄을 평가해야 합니다 — 조기 항생제로 대개 빠르게 멈추며, 상처는 세척이나 배농이 필요할 수 있습니다.",
+  "<b>Врач общей практики или неотложная помощь в тот же день</b> должны осмотреть любую красную полосу, идущую от раны — ранние антибиотики обычно быстро её останавливают, а рана может потребовать очистки или дренирования."),
+ "skin.s25.care2": (
+  "<b>Urgencias / 911</b> ante una línea roja que se extiende con fiebre o escalofríos, latido acelerado, confusión, vómitos, mareo, enrojecimiento que avanza rápido, o dolor intenso desproporcionado respecto al aspecto de la piel.",
+  "<b>Urgences / 911</b> en cas de traînée rouge qui s’étend avec fièvre ou frissons, cœur qui s’emballe, confusion, vomissements, vertiges, rougeur progressant rapidement, ou douleur intense sans rapport avec l’aspect de la peau.",
+  "<b>急诊 / 911</b>：如果红线扩散并伴发热或寒战、心跳加速、意识模糊、呕吐、头晕、红肿迅速蔓延，或疼痛程度远超皮肤外观所示。",
+  "<b>ER / 911</b> para sa kumakalat na pulang guhit na may lagnat o panginginig, mabilis na tibok ng puso, pagkalito, pagsusuka, pagkahilo, mabilis na lumalawak na pamumula, o matinding sakit na hindi tugma sa itsura ng balat.",
+  "<b>Cấp cứu / 911</b> nếu vệt đỏ lan rộng kèm sốt hoặc rét run, tim đập nhanh, lú lẫn, nôn, chóng mặt, vùng đỏ lan nhanh, hoặc đau dữ dội không tương xứng với vẻ ngoài của da.",
+  "<b>응급실 / 911</b>: 붉은 줄이 번지면서 발열이나 오한, 빠른 심박, 혼동, 구토, 어지럼, 빠르게 확대되는 발적, 또는 피부 겉모습에 비해 지나치게 심한 통증이 있을 때.",
+  "<b>Скорая / 911</b> при распространяющейся красной полосе с лихорадкой или ознобом, учащённым сердцебиением, спутанностью сознания, рвотой, головокружением, быстро расширяющимся покраснением или сильной болью, несоразмерной виду кожи."),
+ "skin.s25.seek": (
+  "Una línea roja que se extiende desde una herida necesita atención médica el mismo día. Acuda a urgencias si se acompaña de fiebre o escalofríos, latido rápido, confusión, o si el enrojecimiento avanza deprisa.",
+  "Une traînée rouge s’étendant depuis une plaie nécessite des soins le jour même. Rendez-vous aux urgences si elle s’accompagne de fièvre ou de frissons, d’un cœur rapide, d’une confusion, ou si la rougeur progresse rapidement.",
+  "从伤口蔓延的红线需要当天就医。如果伴有发热或寒战、心跳加快、意识模糊，或红肿迅速扩散，请前往急诊。",
+  "Ang pulang guhit na kumakalat mula sa sugat ay nangangailangan ng lunas sa parehong araw. Pumunta sa emergency room kung may kasamang lagnat o panginginig, mabilis na tibok ng puso, pagkalito, o mabilis na kumakalat na pamumula.",
+  "Vệt đỏ lan từ vết thương cần được khám ngay trong ngày. Hãy đến phòng cấp cứu nếu kèm sốt hoặc rét run, tim đập nhanh, lú lẫn, hoặc vùng đỏ lan nhanh.",
+  "상처에서 번지는 붉은 줄은 당일 진료가 필요합니다. 발열이나 오한, 빠른 심박, 혼동이 동반되거나 발적이 빠르게 번지면 응급실로 가세요.",
+  "Красная полоса, распространяющаяся от раны, требует помощи в тот же день. Обратитесь в приёмный покой, если она сопровождается лихорадкой или ознобом, учащённым сердцебиением, спутанностью сознания либо если покраснение быстро прогрессирует."),
+
+ # ---------- New ailment names ----------
+ "ail.acute-kidney-injury": (
+  "Lesión renal aguda", "Insuffisance rénale aiguë", "急性肾损伤",
+  "Akmang Pinsala sa Bato", "Tổn thương thận cấp", "급성 콩팥 손상", "Острое повреждение почек"),
+ "ail.lymphangitis": (
+  "Linfangitis", "Lymphangite", "淋巴管炎",
+  "Lymphangitis", "Viêm mạch bạch huyết", "림프관염", "Лимфангит"),
+}

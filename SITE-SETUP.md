@@ -1,13 +1,16 @@
 # Before you deploy — 3 quick things
 
-## 1. Set your real domain (required for SEO / social sharing)
+## 1. Set your real domain (required for SEO / social sharing) — ✅ DONE (2026-07-18)
 The OpenGraph tags, canonical links, `sitemap.xml`, `robots.txt`, and JSON-LD were
-written with the placeholder domain **`your-domain.example`** (an RFC-reserved name
-that never resolves). Find-and-replace it site-wide with your real origin, e.g.:
+originally written with the placeholder domain `your-domain.example` (an RFC-reserved
+name that never resolves). That placeholder has been replaced site-wide with the real
+origin **`https://symptomfinder.vercel.app`**, e.g.:
 
-    grep -rl "your-domain.example" . | xargs sed -i '' 's#https://your-domain.example#https://YOURDOMAIN.com#g'
+    grep -rl "your-domain.example" . | xargs sed -i '' 's#https://your-domain.example#https://symptomfinder.vercel.app#g'
 
-Files that contain it: every `*.html` `<head>`, `robots.txt`, `sitemap.xml`.
+Verified: `grep -r "your-domain.example"` across the site now returns zero hits (this
+file and `PROJECT-MAP.md`, which document the change, are the only remaining mentions —
+they reference the old placeholder by name on purpose).
 
 ## 2. Provide a raster OG image (recommended)
 `og-image.svg` is the 1200×630 source. Facebook/LinkedIn accept SVG inconsistently and

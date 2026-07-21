@@ -313,6 +313,7 @@
     // ---- site credit (loading.js) ----
     credit_by:      row("Created by", "Creado por", "Créé par", "网站创建者", "Nilikha ni", "Được tạo bởi", "제작", "Создатель"),
     credit_contact: row("Contact", "Contacto", "Contact", "联系", "Kontak", "Liên hệ", "연락처", "Контакт"),
+    credit_from:    row("From the Silver Institute", "Del Silver Institute", "Du Silver Institute", "来自 Silver Institute", "Mula sa Silver Institute", "Từ Silver Institute", "Silver Institute 제공", "От Silver Institute"),
     // ---- pull-to-reload + loading (loading.js) ----
     pull_pull:      row("Pull to reload", "Tira para recargar", "Tirez pour recharger", "下拉刷新", "Hilahin para mag-reload", "Kéo để tải lại", "당겨서 새로고침", "Потяните для обновления"),
     pull_release:   row("Release to reload", "Suelta para recargar", "Relâchez pour recharger", "松开即可刷新", "Bitawan para mag-reload", "Thả ra để tải lại", "놓으면 새로고침", "Отпустите для обновления"),
@@ -435,6 +436,16 @@
     fc_spec_why: row("Suggested for possible {x}.", "Sugerido para posible {x}.", "Suggéré pour un(e) éventuel(le) {x}.", "针对可能的{x}而建议。", "Iminungkahi para sa posibleng {x}.", "Được đề xuất cho khả năng {x}.", "가능성 있는 {x}에 대해 제안됨.", "Предложено при возможном состоянии: {x}."),
     fc_spec_why_multi: row("Suggested for possible {x} and related matches.", "Sugerido para posible {x} y coincidencias relacionadas.", "Suggéré pour un(e) éventuel(le) {x} et des correspondances associées.", "针对可能的{x}及相关匹配而建议。", "Iminungkahi para sa posibleng {x} at mga kaugnay na tugma.", "Được đề xuất cho khả năng {x} và các kết quả liên quan.", "가능성 있는 {x} 및 관련 일치 항목에 대해 제안됨.", "Предложено при возможном состоянии: {x} и связанных совпадениях."),
 
+    /* ---- Add-a-condition (known ailments) in sidebar + Find Care ---- */
+    sc_search_all: row("Search symptoms or conditions…", "Buscar síntomas o afecciones…", "Rechercher des symptômes ou des affections…", "搜索症状或疾病…", "Maghanap ng sintomas o kondisyon…", "Tìm triệu chứng hoặc bệnh…", "증상 또는 질환 검색…", "Поиск симптомов или заболеваний…"),
+    cond_heading: row("Conditions you have", "Afecciones que tienes", "Affections que vous avez", "您已有的疾病", "Mga kondisyong mayroon ka", "Bệnh bạn đang có", "앓고 있는 질환", "Ваши заболевания"),
+    cond_hint: row("Know your diagnosis? Search a condition above to add it.", "¿Conoces tu diagnóstico? Busca una afección arriba para añadirla.", "Vous connaissez votre diagnostic ? Recherchez une affection ci-dessus pour l’ajouter.", "已经知道诊断结果？在上方搜索并添加一种疾病。", "Alam mo ang diagnosis mo? Maghanap ng kondisyon sa itaas para idagdag.", "Đã biết chẩn đoán? Tìm một bệnh ở trên để thêm vào.", "진단명을 알고 계신가요? 위에서 질환을 검색해 추가하세요.", "Знаете свой диагноз? Найдите заболевание выше, чтобы добавить его."),
+    cond_result: row("condition", "afección", "affection", "疾病", "kondisyon", "bệnh", "질환", "заболевание"),
+    cond_badge: row("You told us you have this", "Nos dijiste que tienes esto", "Vous nous avez dit avoir ceci", "您告诉我们您患有此病", "Sinabi mong mayroon ka nito", "Bạn cho biết mình có bệnh này", "이 질환이 있다고 알려주셨습니다", "Вы сообщили, что у вас это есть"),
+    cond_care_why: row("For {x} — a condition you told us about.", "Para {x}: una afección que nos indicaste.", "Pour {x} — une affection que vous nous avez signalée.", "针对{x}——您告知我们的一种疾病。", "Para sa {x} — kondisyong sinabi mo sa amin.", "Cho {x} — bệnh bạn đã cho chúng tôi biết.", "{x} — 알려주신 질환에 대한 진료.", "Для состояния «{x}», о котором вы сообщили."),
+    fc_lv_cond_t: row("Care for the conditions you added", "Atención para las afecciones que añadiste", "Soins pour les affections que vous avez ajoutées", "针对您添加的疾病的就医", "Pangangalaga para sa mga kondisyong idinagdag mo", "Chăm sóc cho bệnh bạn đã thêm", "추가하신 질환에 대한 진료", "Помощь по добавленным вами заболеваниям"),
+    fc_lv_cond_d: row("Below is the type of care usually involved for the condition(s) you added — pick one to find it near you. This does not replace your own doctor’s advice.", "A continuación se indica el tipo de atención que suele corresponder a las afecciones que añadiste: elige una para encontrarla cerca de ti. Esto no sustituye el consejo de tu médico.", "Ci-dessous, le type de soins habituellement concerné par les affections que vous avez ajoutées — choisissez-en un pour le trouver près de chez vous. Cela ne remplace pas l’avis de votre médecin.", "以下是您所添加疾病通常涉及的就医类型——选择其一即可在附近查找。这不能替代您自己医生的建议。", "Nasa ibaba ang uri ng pangangalaga na karaniwang kaugnay ng mga kondisyong idinagdag mo — pumili para mahanap ito malapit sa iyo. Hindi nito pinapalitan ang payo ng sarili mong doktor.", "Dưới đây là loại hình chăm sóc thường liên quan đến bệnh bạn đã thêm — hãy chọn một để tìm gần bạn. Điều này không thay thế lời khuyên của bác sĩ của bạn.", "아래는 추가하신 질환에 보통 관련된 진료 유형입니다 — 하나를 선택해 가까운 곳을 찾으세요. 이는 담당 의사의 조언을 대신하지 않습니다.", "Ниже — тип помощи, обычно связанный с добавленными вами заболеваниями; выберите один, чтобы найти его рядом. Это не заменяет совет вашего врача."),
+
     /* ---- Body-region map (body-map.js) ---- */
     sc_flag_region: row("matches the area you selected", "coincide con la zona que seleccionaste", "correspond à la zone que vous avez sélectionnée", "与您选择的部位相符", "tumutugma sa bahaging pinili mo", "khớp với vùng bạn đã chọn", "선택하신 부위와 일치", "совпадает с выбранной вами областью"),
 
@@ -522,6 +533,13 @@
     med_primary_care: row("Primary care", "Atención primaria", "Médecine générale", "全科／基层医疗", "Primary care", "Khám ban đầu", "일차 진료", "Первичная помощь"),
     med_pulmonology: row("Pulmonology", "Neumología", "Pneumologie", "呼吸科", "Pulmonology", "Hô hấp", "호흡기내과", "Пульмонология"),
     med_rheumatology: row("Rheumatology", "Reumatología", "Rhumatologie", "风湿科", "Rheumatology", "Cơ xương khớp", "류마티스내과", "Ревматология"),
+    med_gynecology: row("Gynecology", "Ginecología", "Gynécologie", "妇科", "Gynecology", "Phụ khoa", "산부인과", "Гинекология"),
+    med_primary_care_gynecology: row("Primary care / Gynecology", "Atención primaria / Ginecología", "Médecin traitant / Gynécologie", "初级诊疗 / 妇科", "Primary care / Gynecology", "Chăm sóc ban đầu / Phụ khoa", "1차 진료 / 산부인과", "Первичная помощь / гинекология"),
+    med_nephrology: row("Nephrology", "Nefrología", "Néphrologie", "肾内科", "Nephrology", "Thận học", "신장내과", "Нефрология"),
+    med_podiatry: row("Podiatry", "Podología", "Podologie", "足病科", "Podiatry", "Chuyên khoa bàn chân", "족부의학과", "Подиатрия"),
+    med_general_surgery: row("General surgery", "Cirugía general", "Chirurgie générale", "普通外科", "General surgery", "Ngoại tổng quát", "일반외과", "Общая хирургия"),
+    med_surgery: row("Surgery", "Cirugía", "Chirurgie", "外科", "Surgery", "Ngoại khoa", "외과", "Хирургия"),
+    med_urgent_care: row("Urgent care", "Atención urgente", "Soins urgents", "紧急护理", "Urgent care", "Chăm sóc khẩn cấp", "긴급 진료", "Неотложная помощь"),
     med_urology: row("Urology", "Urología", "Urologie", "泌尿科", "Urology", "Tiết niệu", "비뇨의학과", "Урология"),
     med_self_care_primary_care: row("Self-care / primary care", "Autocuidado / atención primaria", "Soins personnels / médecin traitant", "自我护理／基层医疗", "Self-care / primary care", "Tự chăm sóc / khám ban đầu", "자가 관리 / 일차 진료", "Самопомощь / первичная помощь"),
     med_see_a_doctor: row("See a doctor", "Consulta a un médico", "Consulter un médecin", "应就医", "Magpatingin sa doktor", "Nên đi khám bác sĩ", "진료 필요", "Обратиться к врачу"),

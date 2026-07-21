@@ -42,9 +42,13 @@
         var m = /^([a-z]+)\.s(\d+)\.name$/.exec(k);
         // `.alias` = lay-term search synonyms for this symptom (en.json only). Never
         // displayed — folded into the searchable text so "throwing up" finds Nausea.
+        // Symptoms resolve to their row on the A-Z list (symptoms.html), the same
+        // way ailments resolve to their row on ailments.html. The A-Z row carries
+        // data-sym="sym-<cat>-s<n>", so no slug has to be derived here, and the row
+        // itself links on to the full section on the category page.
         if (m) sym.push({ name: deent((loc && loc[k]) || en[k]), en: en[k],
           alias: en[k.replace(".name", ".alias")] || "",
-          url: m[1] + ".html#sym-" + m[1] + "-s" + m[2] });
+          url: "symptoms.html#sym-" + m[1] + "-s" + m[2] });
       }
     });
     return { ail: ail, sym: sym };
@@ -162,28 +166,67 @@
   // The A–Z page rebuilds its list asynchronously (loadBody + resortAZ), which reflows
   // the page after a one-shot scroll. So we re-scroll on a short interval until the
   // scroll position holds steady (or a time budget runs out), and highlight once.
+  // A category page carries the target as an element id; the A-Z symptom list
+  // carries the same token in data-sym on the row. Look in both.
+  function findTarget(id) {
+    return document.getElementById(id) ||
+           document.querySelector('[data-sym="' + id + '"]');
+  }
+
+  // Every call supersedes the one before it, so two deep-links in quick succession
+  // cannot leave two loops fighting over the scroll position.
+  var hashTimer = null, hashSeq = 0;
+
   function scrollToHashTarget() {
     var h = location.hash; if (!h || !/^#(ail|sym)-/.test(h)) return;
-    var id = h.slice(1), tries = 0, lastH = -1, stable = 0;
-    function land(el) {
-      if (el.tagName === "DETAILS") el.open = true;
-      setTimeout(function () {                          // let a just-opened <details> reflow first
-        try { el.scrollIntoView({ block: "center", behavior: "auto" }); } catch (e) { el.scrollIntoView(); }
-        el.classList.add("sf-hl");
-        setTimeout(function () { el.classList.remove("sf-hl"); }, 2800);
-      }, 40);
+    var id = h.slice(1);
+    if (hashTimer) { clearInterval(hashTimer); hashTimer = null; }
+    var seq = ++hashSeq, tries = 0, lastTop = null, held = 0, marked = false, abort = false;
+    var EV = ["wheel", "touchstart", "keydown"];
+    function userTookOver() { abort = true; }
+    EV.forEach(function (e) { window.addEventListener(e, userTookOver, { passive: true }); });
+    function stop() {
+      clearInterval(myTimer); hashTimer = null;
+      EV.forEach(function (e) { window.removeEventListener(e, userTookOver); });
     }
-    // wait until the page height stops changing (loadBody + A–Z re-sort finished), then
-    // do ONE instant scroll — repeatedly scrolling would restart CSS smooth-scroll and never land
-    var timer = setInterval(function () {
+
+    /* The page keeps reflowing after we arrive: body text is swapped in by loadBody,
+       a <details> may open, and the sticky nav resizes AS WE SCROLL. So do not wait
+       for the document height to settle first -- it may never settle, precisely
+       because scrolling changes it. Re-assert the position instead, until it holds
+       still or the reader takes over.
+
+       Every scroll must be INSTANT. `html` sets scroll-behavior:smooth, and
+       behavior:"auto" defers to that, so a plain scrollIntoView here starts a long
+       smooth animation that the next reflow cancels -- leaving the reader stranded
+       at the top of the page with no idea the link did anything. */
+    var myTimer = setInterval(function () {
+      if (seq !== hashSeq || abort) { stop(); return; }
       tries++;
-      var el = document.getElementById(id);
-      var docH = document.documentElement.scrollHeight;
-      if (docH === lastH) stable++; else { stable = 0; lastH = docH; }
-      if (el && stable >= 2) { clearInterval(timer); land(el); }
-      else if (tries >= 20) { clearInterval(timer); if (el) land(el); }   // ~4s budget
+      var el = findTarget(id);
+      if (el) {
+        if (el.tagName === "DETAILS" && !el.open) el.open = true;
+        if (!marked) {
+          marked = true;
+          el.classList.add("sf-hl");
+          setTimeout(function () { el.classList.remove("sf-hl"); }, 2800);
+        }
+        try { el.scrollIntoView({ block: "center", behavior: "instant" }); }
+        catch (e) {
+          var y = el.getBoundingClientRect().top + window.pageYOffset
+                  - (window.innerHeight / 2);
+          window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+        }
+        var top = Math.round(el.getBoundingClientRect().top);
+        if (lastTop !== null && Math.abs(top - lastTop) <= 2) held++; else held = 0;
+        lastTop = top;
+        if (held >= 2) { stop(); return; }          // it has come to rest
+      }
+      if (tries >= 20) stop();                      // ~4s budget
     }, 200);
+    hashTimer = myTimer;
   }
+
   window.addEventListener("load", function () { setTimeout(scrollToHashTarget, 300); });
   window.addEventListener("hashchange", scrollToHashTarget);
   window.addEventListener("sf:langchange", function () { setTimeout(scrollToHashTarget, 450); });

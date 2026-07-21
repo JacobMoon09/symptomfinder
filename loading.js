@@ -73,7 +73,7 @@
     function paint() {
       c.innerHTML = '<span><a href="privacy.html" data-i18n="privacy_title">Privacy</a></span>' +
         '<span class="dot">&middot;</span>' +
-        '<span><span data-i18n="credit_by">Created by</span> <b>Jacob Moon</b></span>' +
+        '<span><span data-i18n="credit_by">Created by</span> <a href="https://www.linkedin.com/in/jacob-moon-aboutme" target="_blank" rel="noopener"><b>Jacob Moon</b></a></span>' +
         '<span class="dot">&middot;</span>' +
         '<span><span data-i18n="credit_contact">Contact</span>: ' +
         '<a href="mailto:jacobmoonbusiness@gmail.com">jacobmoonbusiness@gmail.com</a></span>';
@@ -81,6 +81,17 @@
     }
     paint(); wrap.appendChild(c);
     window.addEventListener("sf:langchange", paint);
+
+    // centred institutional attribution, below the credit line. "Silver Institute" is a
+    // proper name kept intact across languages; only the framing ("From the") translates.
+    // The name will later become a link — kept as plain text for now.
+    var inst = document.createElement("div"); inst.className = "sf-inst"; inst.id = "sfInst";
+    function paintInst() {
+      inst.innerHTML = '<span data-i18n="credit_from">From the Silver Institute</span>';
+      if (window.SF_applyI18n) window.SF_applyI18n(inst);
+    }
+    paintInst(); wrap.appendChild(inst);
+    window.addEventListener("sf:langchange", paintInst);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", buildCredit); else buildCredit();
 
